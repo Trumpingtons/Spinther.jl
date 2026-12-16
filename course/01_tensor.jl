@@ -190,7 +190,7 @@ NumPy's do for TinyTorch. What Spinther adds are the operations, as plain functi
 ones. This is Julia's own style: functions and methods for each kind of argument, not methods attached to an object.
 When Module 06 adds automatic differentiation, each of these functions gets its rule for the gradient, beside it.
 
-### Tensor Creation and Initialization
+### Tensor Creation and Initialisation
 
 `tensor(data)` turns what it is given into a tensor of `Float32`:
 

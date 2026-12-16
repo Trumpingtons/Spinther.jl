@@ -22,7 +22,7 @@ shuffles, and augmentations that flip and crop images.
 
 **Connection Map**:
 ```
-Losses (Module 04) → DataLoader → Autograd (Module 06) → Optimizers (Module 07) → Training (Module 08)
+Losses (Module 04) → DataLoader → Autograd (Module 06) → Optimisers (Module 07) → Training (Module 08)
                      (batches)
 ```
 

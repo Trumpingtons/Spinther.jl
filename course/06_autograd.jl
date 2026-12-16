@@ -23,7 +23,7 @@ records the computation as it runs; and `backward!` and `gradient`, which walk t
 
 **Connection Map**:
 ```
-DataLoader (Module 05) → Autograd → Optimizers (Module 07) → Training (Module 08)
+DataLoader (Module 05) → Autograd → Optimisers (Module 07) → Training (Module 08)
                          (gradients)
 ```
 
@@ -70,7 +70,7 @@ package, so that this module works whether or not you finished those.
 
 **Dependency Flow**:
 ```
-Modules 01, 02, 04 → Module 06 (Autograd) → Module 07 (Optimizers) → Module 08 (Training)
+Modules 01, 02, 04 → Module 06 (Autograd) → Module 07 (Optimisers) → Module 08 (Training)
 ```
 =#
 

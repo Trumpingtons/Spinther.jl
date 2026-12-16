@@ -82,10 +82,10 @@ In *Introduction to Machine Learning Systems* (Reddi), version 0.8.3,
 
 - **5.3.2.3 Layers and connections** and **5.3.3 Parameters** (p. 196): a layer's weight matrix and bias, and how
   its parameters are counted.
-- **5.4.5.3 Initialization and numerical range** (p. 215): Xavier (Glorot) and He initialisation, which keep the
+- **5.4.5.3 Initialisation and numerical range** (p. 215): Xavier (Glorot) and He initialisation, which keep the
   signal's scale from layer to layer.
-- **5.4.6.1 Overfitting, regularization, and convergence** (p. 225): dropout, and the mask it costs at each step.
-- **7.6.2 Mode-dependent behavior** and **7.6.3 Hierarchical composition and serialization** (p. 343): a layer
+- **5.4.6.1 Overfitting, regularisation, and convergence** (p. 225): dropout, and the mask it costs at each step.
+- **7.6.2 Mode-dependent behaviour** and **7.6.3 Hierarchical composition and serialisation** (p. 343): a layer
   that acts differently in training and in inference, and models built from layers nested in containers.
 
 In *Speech and Language Processing* (Jurafsky and Martin), draft of 2026-08-19,
@@ -146,12 +146,12 @@ first, stores it $(D_{\text{in}}, D_{\text{out}})$ and computes $\mathbf{X}\math
 matrix transposed. The bias, a vector, is a column in Julia and is added to every column of $\mathbf{W}\mathbf{X}$ by
 your broadcasting of Module 01, with nothing to reshape.
 
-### Weight Initialization: Preserving Signal Variance
+### Weight Initialisation: Preserving Signal Variance
 
 The weights start random, to break the symmetry between units (were they equal, every unit would compute the same
 thing, and learn the same thing), and scaled, so that the signal neither explodes nor vanishes across the layers:
 
-| Initialization | Standard deviation $\sigma$ | Made for |
+| Initialisation | Standard deviation $\sigma$ | Made for |
 |:---|:---|:---|
 | **LeCun (used here)** | $\sqrt{1 / D_{\text{in}}}$ | linear maps, sigmoid: keeps the variance of the output at that of the input |
 | **Xavier / Glorot** | $\sqrt{2 / (D_{\text{in}} + D_{\text{out}})}$ | tanh: balances the forward and the backward pass |

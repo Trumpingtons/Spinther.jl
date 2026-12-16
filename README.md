@@ -19,6 +19,7 @@ last dimension, as Julia's memory is laid out column by column.
 | 04 Losses | `notebooks/04_losses.ipynb` |
 | 05 DataLoader | `notebooks/05_dataloader.ipynb` |
 | 06 Autograd | `notebooks/06_autograd.ipynb` |
+| 07 Optimisers | `notebooks/07_optimisers.ipynb` |
 
 ```julia
 using Spinther
