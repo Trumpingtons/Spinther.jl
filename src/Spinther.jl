@@ -23,5 +23,6 @@ include("convolutions.jl")
 include("tokenisation.jl")
 include("embeddings.jl")
 include("attention.jl")
+include("transformers.jl")
 
 end
