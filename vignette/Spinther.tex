@@ -1,42 +1,20 @@
 % Pollis Domain Packages: Spinther.jl
 % Compile from this folder with: julia -e 'using PollisTeX; display(compile("Spinther.tex"))'
 % The values of the modules' analyses were measured on 16 December 2026, with Julia 1.13.4 on an Apple M4.
-\input{vignette_style}
+\documentclass{pollis}
+\title{Spinther: a machine-learning framework built from nothing in Julia}
+\subtitle{A course of twenty modules, from tensors to a small GPT and the systems that make models fast and small, each
+   module set beside the work in which its idea first appeared}
+\kicker{Machine Learning Systems}
+\series{Domain Packages}
+\author{2026 Antonio Saragga Seabra}
+\date{16 December 2026}
+\license{MIT}
+\contact{contact@pollis.org}
+\credit{Package written and checked with Claude Code (Anthropic) in Pollis. The course follows TinyTorch's modules and
+  adapts their text, licensed CC BY-NC-SA 4.0; the code, and this vignette, are under the MIT licence.}
 \usepackage{longtable}
 
-% A package Pollis needs for a page of its own, not one that reproduces a paper: its own header, key facts and credit
-\renewcommand{\vignetteauthor}{Antonio Saragga Seabra}
-\renewcommand{\vignettedate}{16 December 2026}
-\renewcommand{\vignettelicense}{MIT}
-\fancyfoot[L]{\footnotesize\color{soft}\textbf{Pollis}\enspace Domain Packages\enspace·\enspace\nmtheme}
-\renewcommand{\nmhead}[3]{%
-  \renewcommand{\nmtheme}{#1}%
-  \thispagestyle{fancy}%
-  \begin{minipage}[c]{13mm}\pollislogo{11mm}\end{minipage}%
-  \begin{minipage}[c]{\dimexpr\linewidth-13mm\relax}
-    {\color{navy}\Large\bfseries Pollis}\enspace{\color{soft}Domain Packages}\hfill
-    {\color{deepamber}\small\bfseries\MakeUppercase{#1}}
-  \end{minipage}\par\vspace{7mm}
-  {\raggedright\color{navy}\fontsize{22}{26}\selectfont\bfseries #2\par}\vspace{4pt}
-  {\color{soft}\large #3}\par\vspace{5mm}}
-\renewcommand{\factsheet}[4]{%
-  \begin{tcolorbox}[enhanced, colback=pale, colframe=pale, boxrule=0pt, sharp corners,
-    left=7pt, right=7pt, top=5pt, bottom=5pt, fontupper=\small]
-  \begin{tabularx}{\linewidth}{@{}>{\leavevmode\bfseries\color{navy}}p{27mm}>{\leavevmode}X@{}}
-  Purpose & #1\\
-  Modules & #2\\
-  Package & #3\\
-  Checked & #4
-  \end{tabularx}
-  \end{tcolorbox}}
-\renewcommand{\nmcredit}{%
-  \par\vfill
-  \begin{minipage}[b]{0.78\linewidth}\footnotesize\color{soft}
-  Package written and checked with Claude Code (Anthropic) in Pollis. The course follows TinyTorch's modules and
-  adapts their text, licensed CC BY-NC-SA 4.0; the code, and this vignette, are under the MIT licence.\par
-  \textcopyright\ 2026 \vignetteauthor\enspace·\enspace Licensed under \vignettelicense\enspace·\enspace\vignettedate
-  \end{minipage}\hfill
-  \begin{minipage}[b]{0.18\linewidth}\raggedleft\pollislogo{9mm}\par\vspace{2pt}{\footnotesize contact@pollis.org}\end{minipage}}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -48,29 +26,27 @@
 \begin{document}
 \emergencystretch=3em
 
-\nmhead{Machine Learning Systems}
-  {Spinther: a machine-learning framework built from nothing in Julia}
-  {A course of twenty modules, from tensors to a small GPT and the systems that make models fast and small, each
-   module set beside the work in which its idea first appeared}
+\maketitle
 
-\factsheet
-  {To learn how a machine-learning framework works by writing one: each module a notebook in which the learner writes
-   part of the framework, one function at a time, each followed by its test, then measures what was built.}
-  {01 Tensor, 02 Activations, 03 Layers, 04 Losses, 05 DataLoader, 06 Autograd, 07 Optimisers, 08 Training,
-   09 Convolutions, 10 Tokenisation, 11 Embeddings, 12 Attention, 13 Transformers, 14 Profiling, 15 Quantisation,
-   16 Compression, 17 Acceleration, 18 Memoisation, 19 Benchmarking, 20 Capstone.}
-  {\package{Spinther}{https://github.com/Trumpingtons/Spinther.jl}, MIT; the text of the course CC BY-NC-SA 4.0. A
-   Julia port of TinyTorch, the companion of \emph{Introduction to Machine Learning Systems}
-   (\nmcite{reddi2026}{Reddi, 2026}). Its standard libraries only: LinearAlgebra, Random, Serialization and TOML.}
-  {139 test cells, each module's run against the package in a module of its own; the gradient rules against finite
-   differences or the rules of earlier modules; the notebook, the package's code and the tests of each module checked to
-   be written from the same file.}
+\begin{factsheet}
+\fact{Purpose}{To learn how a machine-learning framework works by writing one: each module a notebook in which the learner writes
+  part of the framework, one function at a time, each followed by its test, then measures what was built.}
+\fact{Modules}{01 Tensor, 02 Activations, 03 Layers, 04 Losses, 05 DataLoader, 06 Autograd, 07 Optimisers, 08 Training,
+  09 Convolutions, 10 Tokenisation, 11 Embeddings, 12 Attention, 13 Transformers, 14 Profiling, 15 Quantisation,
+  16 Compression, 17 Acceleration, 18 Memoisation, 19 Benchmarking, 20 Capstone.}
+\fact{Package}{\package{Spinther}{https://github.com/Trumpingtons/Spinther.jl}, MIT; the text of the course CC BY-NC-SA 4.0. A
+  Julia port of TinyTorch, the companion of \emph{Introduction to Machine Learning Systems}
+  (\nmcite{reddi2026}{Reddi, 2026}). Its standard libraries only: LinearAlgebra, Random, Serialization and TOML.}
+\fact{Checked}{139 test cells, each module's run against the package in a module of its own; the gradient rules against finite
+  differences or the rules of earlier modules; the notebook, the package's code and the tests of each module checked to
+  be written from the same file.}
+\end{factsheet}
 
 \tableofcontents
 
-\nmpart{The package}
+\part{The package}
 
-\nmsection{What the package is}
+\section{What the package is}
 Spinther builds a machine-learning framework from nothing, in Julia, as a course of twenty modules. Each module is a
 notebook in which the learner writes part of the framework, one function at a time, each followed by its test. Later
 modules use what earlier ones built, and the package holds every module written, so a learner may start at any module
@@ -112,7 +88,7 @@ decode(tokeniser, a)
 \end{verbatim}
 }
 
-\nmsection{How a module is made}
+\section{How a module is made}
 Each module is one file, \fn{course/NN\_name.jl}, and \fn{scripts/build\_course.jl} writes three products from it: the
 learner's notebook in \fn{notebooks/}, the package's code in \fn{src/} and the module's tests in \fn{test/modules/}.
 The file's cells are marked: \fn{\# \%\% [markdown]} for text, \fn{\# \%\% export} for code that goes into the package,
@@ -128,7 +104,7 @@ modules it depends on; \emph{Read in the Textbook}, the sections and pages of th
 test; an integration test with earlier modules; a systems analysis, which measures what was built; and questions of
 reflection. Several modules end with an \emph{Aha} moment, a short experiment whose result is the point of the module.
 
-\nmsection{Julia's style}\label{sec:style}
+\section{Julia's style}\label{sec:style}
 The course follows TinyTorch's modules, but not PyTorch's interface. Its tensors are Julia arrays of \fn{Float32}, and
 its operations are functions, not methods of a class. Julia stores an array by columns, so the batch is the last
 dimension: a batch of vectors is a matrix with a sample in each column, images are height $\times$ width $\times$
@@ -142,7 +118,7 @@ tangent for each argument, and Module 06's engine walks the graph of \fn{Variabl
 parameters, and \fn{update!(state, ps, grads)} takes a step. A learner who finishes the course can therefore read the
 code of Lux, ChainRules and Optimisers.jl as variants of code they wrote.
 
-\nmsection{The twenty modules}
+\section{The twenty modules}
 What the learner writes in each module, and what its systems analysis found on an Apple M4 with Julia 1.13.4. On another
 machine the numbers differ; the analyses print them for the learner's own.
 
@@ -210,7 +186,7 @@ TOML & The winner answers in 1.0~\textmu s against 17.6, 9.02 times smaller, 1.0
 test leaves unresolved; the first call, compiled, 24,849 times the second \\
 \end{longtable}}
 
-\nmsection{How it was checked}
+\section{How it was checked}
 Each module's tests run against the package in a module of their own, which sees only the names Spinther exports, as a
 learner's notebook does: 139 test cells across the twenty modules. Every gradient rule of Module 06, and the rules of
 convolution, pooling and batch normalisation (Module 09) and of layer normalisation (Module 13), is checked against
@@ -222,16 +198,16 @@ checks that every notebook, every file of \fn{src/} and every file of tests is t
 writes from its course file. Each module's course file was run from the first cell to the last, and its notebook
 with the exercises unwritten, to see them stop with ``Not written yet''.
 
-\nmsection{Read in the Textbook}\label{sec:textbook}
+\section{Read in the Textbook}\label{sec:textbook}
 Each module names the sections, and the pages of the PDF, of \emph{Introduction to Machine Learning Systems}
 (\nmcite{reddi2026}{Reddi, 2026}), version 0.8.3, that treat what it builds; the modules on words name chapters of
 \emph{Speech and Language Processing} (\nmcite{jurafsky2026}{Jurafsky and Martin, 2026}), the draft of 19 August 2026:
 tokens and byte-pair encoding for Module 10, embeddings for Module 11, attention and transformers for Modules 12 and
 13. The books' section titles are written in British spelling, as the course is.
 
-\nmpart{A timeline of the modules}
+\part{A timeline of the modules}
 
-\nmsection{The order of building and the order of history}
+\section{The order of building and the order of history}
 The modules follow the order in which a framework is built: a tensor before a layer, a gradient before an optimiser,
 attention before a transformer. History did not. Gradient descent is older than the computer, and the attention of
 Module 12 came a quarter of a century after the convolutions of Module 09. Set beside the work in which its idea first
@@ -292,7 +268,7 @@ contributions, with their sources, and leave the dispute to them.
 \yr{2023} & Grouped-query attention (\nmcite{ainslie2023}{Ainslie et al., 2023}); the cost of transformer inference (\nmcite{pope2023}{Pope et al., 2023}); paged key-value caches (\nmcite{kwon2023}{Kwon et al., 2023}) & \md{18} Memoisation \\
 \end{longtable}}
 
-\nmsection{The first neurons, 1943 to 1969}
+\section{The first neurons, 1943 to 1969}
 \nmcite{mcculloch1943}{McCulloch and Pitts (1943)} described a neuron as a threshold unit: it sums its weighted
 inputs and fires when the sum passes a threshold, and networks of such units compute any function of logic. Their
 neurons did not learn. \nmcite{rosenblatt1958}{Rosenblatt (1958)} gave the unit a rule by which its weights are learnt
@@ -307,7 +283,7 @@ way to train the weights of the layers hidden inside a network. Their book is of
 neural networks in the 1970s; \nmcite{olazaran1996}{Olazaran (1996)} studied how that account of the controversy was
 formed.
 
-\nmsection{Learning by gradients, 1847 to 1986}
+\section{Learning by gradients, 1847 to 1986}
 Every module from 06 on rests on gradients. \nmcite{cauchy1847}{Cauchy (1847)} proposed moving against the gradient
 to solve systems of equations; \nmcite{robbins1951}{Robbins and Monro (1951)} showed that steps on noisy estimates of
 it still converge, which is what a mini-batch of Module 05 gives; and \nmcite{polyak1964}{Polyak (1964)} added
@@ -329,7 +305,7 @@ Adam (\nmcite{kingma2015}{Kingma and Ba, 2015}) scales each parameter's step by 
 moments, and AdamW (\nmcite{loshchilov2019}{Loshchilov and Hutter, 2019}) takes the decay of the weights out of that
 scaling; one of Module 07's tests shows Adam dividing away a decay that AdamW keeps.
 
-\nmsection{The slow periods}
+\section{The slow periods}
 The field's progress has not been steady. In the United Kingdom, a report for the Science Research Council
 (\nmcite{lighthill1973}{Lighthill, 1973}) judged that artificial intelligence had not met its promises, and support for
 it was cut. In the late 1980s the market for expert systems and for the machines built to run them collapsed
@@ -350,7 +326,7 @@ The other answers were data and computation. Networks were run on graphics proce
 (\nmcite{deng2009}{Deng et al., 2009}) gave a million labelled images. \nmcite{hooker2021}{Hooker (2021)} argues that
 which ideas succeed depends in part on whether the hardware of their time suits them.
 
-\nmsection{Seeing, 1962 to 2015}
+\section{Seeing, 1962 to 2015}
 \nmcite{hubel1962}{Hubel and Wiesel (1962)} found cells in the visual cortex of the cat that respond to features in a
 small region of the visual field, and cells that respond to the same feature anywhere in a larger one. The neocognitron
 (\nmcite{fukushima1980}{Fukushima, 1980}) built layers on that pattern: local features, then pooling over position.
@@ -367,7 +343,7 @@ matrix product by unfolding the image (\nmcite{chellapilla2006}{Chellapilla, Pur
 \fn{im2col\_conv2d}, and batch normalisation (\nmcite{ioffe2015}{Ioffe and Szegedy, 2015}) is Module 09's
 \fn{BatchNorm2d}.
 
-\nmsection{Words, 1948 to 2016}
+\section{Words, 1948 to 2016}
 \nmcite{shannon1948}{Shannon (1948)} measured information and approximated English by sequences of letters, each drawn
 given the ones before: a model of language by characters, as Module 10's \fn{CharTokeniser} begins. Byte-pair encoding
 was a method of compression (\nmcite{gage1994}{Gage, 1994}): replace the most frequent pair of bytes by a new symbol,
@@ -378,7 +354,7 @@ translation, and GPT-2 applied it to bytes (\nmcite{radford2019}{Radford et al.,
 table, and \nmcite{mikolov2013}{Mikolov et al. (2013)} learnt such vectors from billions of words. Module 11's
 analysis shows why the lookup is a gather, not a product: 11 to 262 times faster than multiplying by one-hot vectors.
 
-\nmsection{Attention, 2014 to 2020}
+\section{Attention, 2014 to 2020}
 Translation by recurrent networks squeezed a sentence into one vector. \nmcite{bahdanau2015}{Bahdanau, Cho and Bengio
 (2015)} let the decoder weigh every word of the source at each step: attention. The transformer
 (\nmcite{vaswani2017}{Vaswani et al., 2017}) kept the attention and dropped the recurrence: scaled dot-product
@@ -392,7 +368,7 @@ next token of unlabelled text, then adapted it to tasks; GPT-2 (\nmcite{radford2
 (\nmcite{brown2020}{Brown et al., 2020}) scaled the same design, the last to 175 billion parameters. Module 13's
 \fn{GPT} is that design at a size a laptop trains in seconds; its Aha moment trains one that writes its sentence back.
 
-\nmsection{Making models run}
+\section{Making models run}
 The last seven modules measure and shrink what the first thirteen built, and their ideas come from computing at large
 as much as from machine learning. \textbf{Profiling} (Module 14) places each layer on the roofline of the machine
 (\nmcite{williams2009}{Williams, Waterman and Patterson, 2009}), bound by its arithmetic or by its memory, and
@@ -419,7 +395,7 @@ system pages memory (\nmcite{kwon2023}{Kwon et al., 2023}). \textbf{Benchmarking
 MLPerf (\nmcite{mattson2020}{Mattson et al., 2020}; \nmcite{reddi2020}{Reddi et al., 2020}), and its analysis of
 latency against throughput is Little's law (\nmcite{little1961}{Little, 1961}).
 
-\nmsection{Beyond the course}
+\section{Beyond the course}
 The twenty modules reach the GPT of 2018 to 2020 and the systems that serve it. Several turns of the story lie beyond
 them, each a possible module in which a reader would build the idea at a size a laptop can train:
 \begin{itemize}
@@ -438,8 +414,8 @@ them, each a possible module in which a reader would build the idea at a size a 
   \nmcite{guo2025}{Guo et al., 2025}).
 \end{itemize}
 
-\nmbackmatter
-\nmbacksection{References}
+\backmatter
+\section{References}
 {\footnotesize\raggedright\setlength{\parskip}{1pt}
 \nmref{ainslie2023}{Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebron, F. and Sanghai, S. (2023). GQA: training generalized multi-query transformer models from multi-head checkpoints. \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, 4895--4901. \nmdoi{10.18653/v1/2023.emnlp-main.298}}
 \nmref{amdahl1967}{Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. \emph{Proceedings of the April 18--20, 1967, Spring Joint Computer Conference (AFIPS '67)}, 483--485. \nmdoi{10.1145/1465482.1465560}}
@@ -544,5 +520,5 @@ them, each a possible module in which a reader would build the idea at a size a 
 \nmref{xiong2020}{Xiong, R., Yang, Y., He, D. et al. (2020). On layer normalization in the transformer architecture. \emph{Proceedings of the 37th International Conference on Machine Learning (ICML 2020)}, PMLR 119, 10524--10533. arXiv:2002.04745. \nmdoi{10.48550/arXiv.2002.04745}}
 }
 
-\nmcredit
+\makecredit
 \end{document}
