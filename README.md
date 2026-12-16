@@ -12,7 +12,7 @@ modules, in Julia's style: tensors are Julia arrays of `Float32`, operations are
 last dimension, as Julia stores arrays by column.
 
 The notebooks, in `notebooks/`: 01 Tensor, 02 Activations, 03 Layers, 04 Losses, 05 DataLoader, 06 Autograd,
-07 Optimisers, 08 Training, 09 Convolutions, 10 Tokenisation, 11 Embeddings, 12 Attention, 13 Transformers.
+07 Optimisers, 08 Training, 09 Convolutions, 10 Tokenisation, 11 Embeddings, 12 Attention, 13 Transformers, 14 Profiling.
 
 ```julia
 using Spinther

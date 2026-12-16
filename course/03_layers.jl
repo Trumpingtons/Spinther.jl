@@ -276,13 +276,13 @@ end
 """
     parameter_arrays(ps)
 
-The arrays of the parameters `ps`, a `NamedTuple` of arrays and of `NamedTuple`s, in the order of their keys: the
-arrays themselves, not copies, so that changing them changes `ps`.
+The arrays of the parameters `ps`, a `NamedTuple` of arrays, of `NamedTuple`s and of tuples (a stack of blocks), in
+their order: the arrays themselves, not copies, so that changing them changes `ps`.
 """
 parameter_arrays(ps) = collect_arrays!(AbstractArray[], ps)
 
 collect_arrays!(arrays, x::AbstractArray) = push!(arrays, x)
-function collect_arrays!(arrays, x::NamedTuple)
+function collect_arrays!(arrays, x::Union{NamedTuple, Tuple})
 	foreach(value -> collect_arrays!(arrays, value), x)
 	return arrays
 end
