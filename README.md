@@ -11,17 +11,8 @@ Spinther is a Julia port of [TinyTorch](https://mlsysbook.ai/tinytorch/), compan
 modules, in Julia's style: tensors are Julia arrays of `Float32`, operations are functions, and the batch is the
 last dimension, as Julia stores arrays by column.
 
-| Module | Notebook |
-|---|---|
-| 01 Tensor | `notebooks/01_tensor.ipynb` |
-| 02 Activations | `notebooks/02_activations.ipynb` |
-| 03 Layers | `notebooks/03_layers.ipynb` |
-| 04 Losses | `notebooks/04_losses.ipynb` |
-| 05 DataLoader | `notebooks/05_dataloader.ipynb` |
-| 06 Autograd | `notebooks/06_autograd.ipynb` |
-| 07 Optimisers | `notebooks/07_optimisers.ipynb` |
-| 08 Training | `notebooks/08_training.ipynb` |
-| 09 Convolutions | `notebooks/09_convolutions.ipynb` |
+The notebooks, in `notebooks/`: 01 Tensor, 02 Activations, 03 Layers, 04 Losses, 05 DataLoader, 06 Autograd,
+07 Optimisers, 08 Training, 09 Convolutions, 10 Tokenisation.
 
 ```julia
 using Spinther
