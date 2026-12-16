@@ -22,5 +22,6 @@ include("training.jl")
 include("convolutions.jl")
 include("tokenisation.jl")
 include("embeddings.jl")
+include("attention.jl")
 
 end
