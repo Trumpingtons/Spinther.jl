@@ -182,7 +182,7 @@ julia> first(layer(Float32[1, 2, 3], ps, NamedTuple()))
 
 HINT: The activation is applied to the whole tensor: each of Module 02 has a method for a tensor.
 """
-function (layer::Linear)(x::AbstractArray, ps, st)
+function (layer::Linear)(x, ps, st)
 	size(x, 1) == layer.in_features || throw(DimensionMismatch(
 		"$(layer) expects $(layer.in_features) features, got $(size(x, 1))\n" *
 		"  ❌ Input of size $(size(x))\n" *
@@ -316,7 +316,7 @@ julia> first(dropout(Float32[1, 2, 3, 4], ps, testmode(st)))
  4.0
 ```
 """
-function (dropout::Dropout)(x::AbstractArray, ps, st)
+function (dropout::Dropout)(x, ps, st)
 	should_apply_dropout(dropout, st.training) || return x, st
 	rng = copy(st.rng)
 	mask = dropout_mask(rng, dropout, size(x))

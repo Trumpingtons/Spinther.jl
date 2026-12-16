@@ -16,5 +16,6 @@ include("activations.jl")
 include("layers.jl")
 include("losses.jl")
 include("dataloader.jl")
+include("autograd.jl")
 
 end
