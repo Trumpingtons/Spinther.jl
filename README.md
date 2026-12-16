@@ -1,11 +1,13 @@
-# Kindling.jl
+# Spinther.jl
+
+*σπινθήρ*, a spark: the spark that lights [Lux](https://github.com/LuxDL/Lux.jl).
 
 Build a machine-learning framework from nothing, in Julia: tensors, automatic differentiation, layers, training,
 convolutions, attention and transformers, then profiling, quantisation and acceleration. Each module is a notebook in
 which you write the code yourself, with tests after each exercise; the package holds the same code, written, so that
 later modules can use it.
 
-Kindling is a Julia port of [TinyTorch](https://mlsysbook.ai/tinytorch/), the companion of the textbook
+Spinther is a Julia port of [TinyTorch](https://mlsysbook.ai/tinytorch/), the companion of the textbook
 [Machine Learning Systems](https://mlsysbook.ai) by Vijay Janapa Reddi (Harvard University). It follows TinyTorch's
 modules, in Julia's own style: tensors are Julia arrays of `Float32`, operations are functions, and the batch is the
 last dimension, as Julia's memory is laid out column by column.
@@ -13,9 +15,10 @@ last dimension, as Julia's memory is laid out column by column.
 | Module | Notebook | Status |
 |---|---|---|
 | 01 Tensor | `notebooks/01_tensor.ipynb` | Written |
+| 02 Activations | `notebooks/02_activations.ipynb` | Written |
 
 ```julia
-using Kindling
+using Spinther
 
 W = tensor([0.1 0.3 0.5; 0.2 0.4 0.6])
 X = tensor([1 4; 2 5; 3 6])                # two samples, as columns

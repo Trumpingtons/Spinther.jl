@@ -9,7 +9,7 @@ export sum_along, mean_along, max_along
 """The bytes of one `Float32`."""
 const BYTES_PER_FLOAT32 = 4
 
-"""A megabyte, 10^6 bytes, the unit used throughout Kindling."""
+"""A megabyte, 10^6 bytes, the unit used throughout Spinther."""
 const MB_TO_BYTES = 1_000_000
 
 """

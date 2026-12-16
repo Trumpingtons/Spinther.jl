@@ -1,5 +1,5 @@
 """
-    Kindling
+    Spinther
 
 A machine-learning framework built from nothing, as a course: tensors, automatic differentiation, layers, training,
 convolutions, attention and transformers, then profiling, quantisation and acceleration, each written in Julia by the
@@ -7,10 +7,11 @@ learner, module by module. A Julia port of TinyTorch, the companion of the textb
 Vijay Janapa Reddi (Harvard University).
 
 The code of each module is written from its file in `course/` by `scripts/build_course.jl`: it is the code the
-learner writes in the module's notebook, as Kindling's authors wrote it.
+learner writes in the module's notebook, as Spinther's authors wrote it.
 """
-module Kindling
+module Spinther
 
 include("tensor.jl")
+include("activations.jl")
 
 end

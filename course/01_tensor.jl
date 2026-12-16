@@ -1,4 +1,4 @@
-# Module 01 of Kindling: Tensor Foundation.
+# Module 01 of Spinther: Tensor Foundation.
 # The source of the notebook notebooks/01_tensor.ipynb, of src/tensor.jl and of test/modules/01_tensor.jl, which
 # scripts/build_course.jl writes from it: edit this file, never those. Cells begin with a line `# %%`:
 # `# %% [markdown]` a text cell, its text between `#=` and `=#`; `# %% export` code that is also in the package, in
@@ -9,11 +9,11 @@
 #=
 # Module 01: Tensor Foundation
 
-Welcome to Module 01! You are about to build the arrays that every other module of Kindling computes with: their
+Welcome to Module 01! You are about to build the arrays that every other module of Spinther computes with: their
 arithmetic, broadcasting, matrix multiplication, shapes and reductions, each written by you, in Julia, with nothing
 imported.
 
-*Kindling is a Julia port of [TinyTorch](https://mlsysbook.ai/tinytorch/), the companion of the textbook
+*Spinther is a Julia port of [TinyTorch](https://mlsysbook.ai/tinytorch/), the companion of the textbook
 [Machine Learning Systems](https://mlsysbook.ai) by Vijay Janapa Reddi (Harvard University). This module follows
 TinyTorch's Module 01: its text, adapted from TinyTorch's, is licensed
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); its code is MIT.*
@@ -44,10 +44,10 @@ By the end of this module, you will:
 ## 📦 Where This Code Lives in the Final Package
 
 **Learning Side:** You work in `notebooks/01_tensor.ipynb`.
-**Building Side:** The same functions, as Kindling's authors wrote them, are in the package, in `src/tensor.jl`.
+**Building Side:** The same functions, as Spinther's authors wrote them, are in the package, in `src/tensor.jl`.
 
 ```julia
-using Kindling   # every later module starts here: tensor, add, matmul, sum_along, ...
+using Spinther   # every later module starts here: tensor, add, matmul, sum_along, ...
 ```
 
 **Why this matters:**
@@ -66,7 +66,7 @@ using Kindling   # every later module starts here: tensor, add, matmul, sum_alon
 **External Dependencies**: None. Julia's `Array` is the memory a tensor lives in, as NumPy's array is in TinyTorch;
 every operation on it is written here, not taken from Julia's library.
 
-**Kindling Dependencies**: None. Every other module uses this one.
+**Spinther Dependencies**: None. Every other module uses this one.
 
 **Dependency Flow**:
 ```
@@ -84,7 +84,7 @@ export sum_along, mean_along, max_along
 """The bytes of one `Float32`."""
 const BYTES_PER_FLOAT32 = 4
 
-"""A megabyte, 10^6 bytes, the unit used throughout Kindling."""
+"""A megabyte, 10^6 bytes, the unit used throughout Spinther."""
 const MB_TO_BYTES = 1_000_000
 
 # %% [markdown]
@@ -123,7 +123,7 @@ owner of memory: what is copied, what is shared, in which order it is read.
 
 ### Core Operations We'll Implement
 
-| Category | Operations | Kindling | Size of the result |
+| Category | Operations | Spinther | Size of the result |
 | :--- | :--- | :--- | :--- |
 | **Element-wise** | addition, subtraction, multiplication, division | `add(a, b)`, `subtract`, `multiply`, `divide` | broadcast from both sizes |
 | **Linear algebra** | matrix product | `matmul(a, b)` | $(M, K) \times (K, N) \to (M, N)$ |
@@ -170,8 +170,8 @@ which every real matrix has, it does. The Systems Analysis section measures it o
 #=
 ## 🏗️ Implementation: Building Tensor Foundation
 
-A tensor in Kindling is a Julia `Array{Float32}`: Julia's arrays already know their size and own their memory, as
-NumPy's do for TinyTorch. What Kindling adds are the operations, as plain functions that take tensors and return new
+A tensor in Spinther is a Julia `Array{Float32}`: Julia's arrays already know their size and own their memory, as
+NumPy's do for TinyTorch. What Spinther adds are the operations, as plain functions that take tensors and return new
 ones. This is Julia's own style: functions and methods for each kind of argument, not methods attached to an object.
 When Module 06 adds automatic differentiation, each of these functions gets its rule for the gradient, beside it.
 
@@ -803,7 +803,7 @@ column:
 ```
 
 Julia's `reshape` returns an array that **shares the memory** of the original, at no cost: change an element of one
-and the other changes too. TinyTorch copies instead, so that each tensor owns its memory. Kindling follows Julia, and
+and the other changes too. TinyTorch copies instead, so that each tensor owns its memory. Spinther follows Julia, and
 the test below shows the sharing: know it, and `copy` when you need a tensor of your own. One size may be given as
 `-1` (or `:`), "whatever is left": six elements reshaped to `(2, -1)` are `(2, 3)`. You write that inference.
 
@@ -814,7 +814,7 @@ which `result[j, i] = a[i, j]`. Julia's `transpose` and `PermutedDimsArray` avoi
 in another order, a *view*, at the price of slower reads later. Your `permute` copies, so that the result is laid out
 in the order it will be read.
 
-| Operation | Julia | Kindling | Memory |
+| Operation | Julia | Spinther | Memory |
 | :--- | :--- | :--- | :--- |
 | **reshape** | shares the memory | `reshape_to`: shares, as Julia | O(1) |
 | **permute** | `permutedims` copies; `PermutedDimsArray` is a view | `permute`: copies | O(N) |
@@ -1012,7 +1012,7 @@ test_unit_shape_manipulation()
 
 ### Why Reductions Are Crucial in ML
 
-| Reduction | Kindling | Size | Use |
+| Reduction | Spinther | Size | Use |
 | :--- | :--- | :--- | :--- |
 | **one value per feature** | `mean_along(x; dims = 2)` | $(D, N) \to (D, 1)$ | the means of batch normalisation |
 | **one value per sample** | `sum_along(x; dims = 1)` | $(D, N) \to (1, N)$ | the norm of each sample |
@@ -1240,7 +1240,7 @@ analyze_memory_layout()
 # %% [markdown]
 #=
 **What the measurement shows.** In Julia the fast order is down the columns; in NumPy it would be along the rows. The
-rule is the same in both: read memory in the order it is laid out. That is why Kindling, as Flux and Lux, keeps the
+rule is the same in both: read memory in the order it is laid out. That is why Spinther, as Flux and Lux, keeps the
 batch last: the features of one sample are a column, contiguous in memory, and each sample is read in one sweep.
 =#
 
@@ -1358,7 +1358,7 @@ demo_tensor()
 #=
 ## 🚀 MODULE SUMMARY: Tensor Foundation
 
-Congratulations! You have built the tensors the rest of Kindling computes with.
+Congratulations! You have built the tensors the rest of Spinther computes with.
 
 ### Key Accomplishments
 - Tensors of `Float32` from numbers, arrays and lists of samples, stacked with the batch last
@@ -1375,7 +1375,7 @@ Congratulations! You have built the tensors the rest of Kindling computes with.
 - A literal such as `1.5` is a `Float64`, eight bytes: converting to `Float32` halves the memory
 
 ### Ready for Next Steps
-Your functions are also those of the package: later modules start with `using Kindling`.
+Your functions are also those of the package: later modules start with `using Spinther`.
 
 **Next**: Module 02 adds activations, the non-linear functions between layers.
 =#

@@ -22,15 +22,15 @@ SOFTWARE.
 
 ---
 
-The MIT License above covers Kindling's code: src/, scripts/, test/, and the code cells of course/ and notebooks/.
+The MIT License above covers Spinther's code: src/, scripts/, test/, and the code cells of course/ and notebooks/.
 
-The text of Kindling's course, the text cells of course/ and notebooks/, is adapted from TinyTorch's educational
+The text of Spinther's course, the text cells of course/ and notebooks/, is adapted from TinyTorch's educational
 content and is licensed, as that content is, under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
 International License (CC BY-NC-SA 4.0), https://creativecommons.org/licenses/by-nc-sa/4.0/.
 
 ---
 
-Kindling is a Julia port of TinyTorch (https://mlsysbook.ai/tinytorch/), whose modules its course follows.
+Spinther is a Julia port of TinyTorch (https://mlsysbook.ai/tinytorch/), whose modules its course follows.
 TinyTorch's licence, as in its repository (github.com/harvard-edge/cs249r_book, tinytorch/LICENSE):
 
 MIT License
