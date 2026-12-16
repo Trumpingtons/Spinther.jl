@@ -16,6 +16,7 @@ last dimension, as Julia's memory is laid out column by column.
 |---|---|---|
 | 01 Tensor | `notebooks/01_tensor.ipynb` | Written |
 | 02 Activations | `notebooks/02_activations.ipynb` | Written |
+| 03 Layers | `notebooks/03_layers.ipynb` | Written |
 
 ```julia
 using Spinther

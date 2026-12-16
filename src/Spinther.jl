@@ -13,5 +13,6 @@ module Spinther
 
 include("tensor.jl")
 include("activations.jl")
+include("layers.jl")
 
 end
