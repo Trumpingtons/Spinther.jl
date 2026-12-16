@@ -23,7 +23,7 @@ Y = add(matmul(W, X), tensor([0.1, 0.2]))   # a dense layer you wrote
 ```
 
 Each module is written in `course/`; `julia scripts/build_course.jl` writes its notebook, its code in `src/` and
-tests in `test/modules/`.
+tests in `test/modules/`. The vignette, `vignette/Spinther.tex`, sets each module beside the work where its idea began.
 
 The code is under the MIT licence. The text of the course is adapted from TinyTorch's and, as it is, licensed
 CC BY-NC-SA 4.0. Both licences, and TinyTorch's, are in `LICENSE`.

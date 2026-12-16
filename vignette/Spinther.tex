@@ -1,0 +1,548 @@
+% Pollis Domain Packages: Spinther.jl
+% Compile from this folder with: julia -e 'using PollisTeX; display(compile("Spinther.tex"))'
+% The values of the modules' analyses were measured on 16 December 2026, with Julia 1.13.4 on an Apple M4.
+\input{vignette_style}
+\usepackage{longtable}
+
+% A package Pollis needs for a page of its own, not one that reproduces a paper: its own header, key facts and credit
+\renewcommand{\vignetteauthor}{Antonio Saragga Seabra}
+\renewcommand{\vignettedate}{16 December 2026}
+\renewcommand{\vignettelicense}{MIT}
+\fancyfoot[L]{\footnotesize\color{soft}\textbf{Pollis}\enspace Domain Packages\enspace·\enspace\nmtheme}
+\renewcommand{\nmhead}[3]{%
+  \renewcommand{\nmtheme}{#1}%
+  \thispagestyle{fancy}%
+  \begin{minipage}[c]{13mm}\pollislogo{11mm}\end{minipage}%
+  \begin{minipage}[c]{\dimexpr\linewidth-13mm\relax}
+    {\color{navy}\Large\bfseries Pollis}\enspace{\color{soft}Domain Packages}\hfill
+    {\color{deepamber}\small\bfseries\MakeUppercase{#1}}
+  \end{minipage}\par\vspace{7mm}
+  {\raggedright\color{navy}\fontsize{22}{26}\selectfont\bfseries #2\par}\vspace{4pt}
+  {\color{soft}\large #3}\par\vspace{5mm}}
+\renewcommand{\factsheet}[4]{%
+  \begin{tcolorbox}[enhanced, colback=pale, colframe=pale, boxrule=0pt, sharp corners,
+    left=7pt, right=7pt, top=5pt, bottom=5pt, fontupper=\small]
+  \begin{tabularx}{\linewidth}{@{}>{\leavevmode\bfseries\color{navy}}p{27mm}>{\leavevmode}X@{}}
+  Purpose & #1\\
+  Modules & #2\\
+  Package & #3\\
+  Checked & #4
+  \end{tabularx}
+  \end{tcolorbox}}
+\renewcommand{\nmcredit}{%
+  \par\vfill
+  \begin{minipage}[b]{0.78\linewidth}\footnotesize\color{soft}
+  Package written and checked with Claude Code (Anthropic) in Pollis. The course follows TinyTorch's modules and
+  adapts their text, licensed CC BY-NC-SA 4.0; the code, and this vignette, are under the MIT licence.\par
+  \textcopyright\ 2026 \vignetteauthor\enspace·\enspace Licensed under \vignettelicense\enspace·\enspace\vignettedate
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.18\linewidth}\raggedleft\pollislogo{9mm}\par\vspace{2pt}{\footnotesize contact@pollis.org}\end{minipage}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% A year in the timeline, in the colour of the headings' numbers
+\newcommand{\yr}[1]{{\color{deepamber}\bfseries #1}}
+% A module of the course, as the timeline names it
+\newcommand{\md}[1]{{\color{navy}\bfseries #1}}
+
+\begin{document}
+\emergencystretch=3em
+
+\nmhead{Machine Learning Systems}
+  {Spinther: a machine-learning framework built from nothing in Julia}
+  {A course of twenty modules, from tensors to a small GPT and the systems that make models fast and small, each
+   module set beside the work in which its idea first appeared}
+
+\factsheet
+  {To learn how a machine-learning framework works by writing one: each module a notebook in which the learner writes
+   part of the framework, one function at a time, each followed by its test, then measures what was built.}
+  {01 Tensor, 02 Activations, 03 Layers, 04 Losses, 05 DataLoader, 06 Autograd, 07 Optimisers, 08 Training,
+   09 Convolutions, 10 Tokenisation, 11 Embeddings, 12 Attention, 13 Transformers, 14 Profiling, 15 Quantisation,
+   16 Compression, 17 Acceleration, 18 Memoisation, 19 Benchmarking, 20 Capstone.}
+  {\package{Spinther}{https://github.com/Trumpingtons/Spinther.jl}, MIT; the text of the course CC BY-NC-SA 4.0. A
+   Julia port of TinyTorch, the companion of \emph{Introduction to Machine Learning Systems}
+   (\nmcite{reddi2026}{Reddi, 2026}). Its standard libraries only: LinearAlgebra, Random, Serialization and TOML.}
+  {139 test cells, each module's run against the package in a module of its own; the gradient rules against finite
+   differences or the rules of earlier modules; the notebook, the package's code and the tests of each module checked to
+   be written from the same file.}
+
+\tableofcontents
+
+\nmpart{The package}
+
+\nmsection{What the package is}
+Spinther builds a machine-learning framework from nothing, in Julia, as a course of twenty modules. Each module is a
+notebook in which the learner writes part of the framework, one function at a time, each followed by its test. Later
+modules use what earlier ones built, and the package holds every module written, so a learner may start at any module
+and find the ones before it already in place.
+
+The framework grows in three stages. The first builds what every framework has: tensors, activations, layers, losses,
+a loader of data, automatic differentiation, optimisers and a training loop. The second builds the models of the last
+four decades: convolutional networks, tokenisers, embeddings, attention and a small GPT. The third builds the systems
+that make models fast and small, and measures them: profiling, quantisation, pruning and distillation, faster matrix
+products, a cache for generation, benchmarks with their uncertainty, and a capstone that ranks models by speed, size and
+accuracy.
+
+Spinther is a Julia port of TinyTorch, the companion course of \emph{Introduction to Machine Learning Systems}
+(\nmcite{reddi2026}{Reddi, 2026}). It follows TinyTorch's modules and adapts their text; its code is written in
+Julia's own style (Section~\ref{sec:style}). The name is the Greek \emph{spinther}, a spark: the spark that lights Lux
+(\nmcite{pal2023}{Pal, 2023}), the Julia framework whose conventions the course follows.
+
+In Pollis, \menupath{Help\gt Courses and Guides\gt Spinther: Build a Machine Learning Framework in Julia} opens the
+notebooks. The package is in the Pollis registry:
+{\small\begin{verbatim}
+using Pkg
+Pkg.add("Spinther")
+\end{verbatim}
+}
+The code below uses Modules 10, 13 and 18: a tokeniser of characters, a GPT of two blocks, untrained, and the same
+tokens generated without and with a key-value cache.
+{\small\begin{verbatim}
+using Spinther, Random
+text = "a spark lights the fire, and the fire lights the way. "^20
+tokeniser = create_tokeniser(:char; corpus = text)
+model = GPT(vocabulary_size(tokeniser) => 32; layers = 2, heads = 4, max_length = 64)
+ps, st = setup(Xoshiro(1), model)
+parameter_count(model)                                   # 28,820
+ids = encode(tokeniser, "a spark")
+a = generate(model, ps, st, ids; max_new_tokens = 20, temperature = 0)
+b = generate_cached(model, ps, st, ids; max_new_tokens = 20, temperature = 0)
+a == b                                                   # true
+decode(tokeniser, a)
+\end{verbatim}
+}
+
+\nmsection{How a module is made}
+Each module is one file, \fn{course/NN\_name.jl}, and \fn{scripts/build\_course.jl} writes three products from it: the
+learner's notebook in \fn{notebooks/}, the package's code in \fn{src/} and the module's tests in \fn{test/modules/}.
+The file's cells are marked: \fn{\# \%\% [markdown]} for text, \fn{\# \%\% export} for code that goes into the package,
+\fn{\# \%\% test} for a test, and \fn{\# \%\%} for code that is only in the notebook, such as the analyses. Inside an
+exported cell, the code between \fn{BEGIN SOLUTION} and \fn{END SOLUTION} is the exercise: the package keeps it, and the
+notebook replaces it with a call that stops with ``Not written yet'', below the comments that say what to write and how.
+The tests check that the three products are up to date with the file, so the notebook a learner opens, the code the
+package runs and the tests that check it cannot drift apart.
+
+A module has the same sections throughout: its prerequisites and objectives; where its code lives in the package; the
+modules it depends on; \emph{Read in the Textbook}, the sections and pages of the books that treat what it builds
+(Section~\ref{sec:textbook}); an introduction and the mathematics; the implementation, each function followed by its
+test; an integration test with earlier modules; a systems analysis, which measures what was built; and questions of
+reflection. Several modules end with an \emph{Aha} moment, a short experiment whose result is the point of the module.
+
+\nmsection{Julia's style}\label{sec:style}
+The course follows TinyTorch's modules, but not PyTorch's interface. Its tensors are Julia arrays of \fn{Float32}, and
+its operations are functions, not methods of a class. Julia stores an array by columns, so the batch is the last
+dimension: a batch of vectors is a matrix with a sample in each column, images are height $\times$ width $\times$
+channels $\times$ batch, and a sequence of tokens is $D \times T \times B$.
+
+\textbf{Layers} are written in Lux's style (\nmcite{pal2023}{Pal, 2023}). A layer is a description; \fn{setup(rng,
+layer)} makes its parameters and state, and \fn{y, st = layer(x, ps, st)} is its forward pass. \textbf{Gradients}
+follow the convention of ChainRulesCore: \fn{rrule(f, args...)} returns the result and a pullback, which gives one
+tangent for each argument, and Module 06's engine walks the graph of \fn{Variable}s back through these rules.
+\textbf{Optimisers} follow the interface of Optimisers.jl: \fn{setup(rule, ps)} makes a state of the shape of the
+parameters, and \fn{update!(state, ps, grads)} takes a step. A learner who finishes the course can therefore read the
+code of Lux, ChainRules and Optimisers.jl as variants of code they wrote.
+
+\nmsection{The twenty modules}
+What the learner writes in each module, and what its systems analysis found on an Apple M4 with Julia 1.13.4. On another
+machine the numbers differ; the analyses print them for the learner's own.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{74mm}>{\raggedright\arraybackslash}p{64mm}@{}}
+\toprule
+\textbf{Module} & \textbf{The learner writes} & \textbf{The analysis measures} \\ \midrule
+\endhead
+\bottomrule
+\endfoot
+01 Tensor & \fn{tensor}, broadcasting, \fn{add}, \fn{subtract}, \fn{multiply}, \fn{divide}, \fn{matmul} with its shape
+checks, \fn{permute}, \fn{masked\_fill} and the reductions \fn{sum\_along}, \fn{mean\_along}, \fn{max\_along} & Reading a
+$4000 \times 4000$ matrix along its columns and along its rows: the memory layout \\
+02 Activations & \fn{sigmoid}, \fn{relu}, \fn{tanh\_activation}, \fn{gelu} and \fn{softmax}, safe in \fn{Float32} &
+The cost of each on a million values; \fn{sigmoid(-100)} kept at $3.7\times10^{-44}$, not 0 or NaN \\
+03 Layers & \fn{Linear}, \fn{Dropout} and \fn{Sequential}, with \fn{setup}, \fn{trainmode}, \fn{testmode} and
+\fn{parameter\_count} & The memory of parameters; the learner's \fn{matmul} against BLAS; the signal through eight layers
+with LeCun's and He's initialisation \\
+04 Losses & \fn{log\_softmax}, the mean squared error, cross-entropy and binary cross-entropy & \fn{log(softmax)} gives
+$-\infty$ where \fn{log\_softmax} gives the exact value; the memory cross-entropy takes against a fused loop that takes
+none \\
+05 DataLoader & \fn{TensorDataset}, \fn{DataLoader} with shuffling, \fn{collate}, and the augmentations
+\fn{RandomHorizontalFlip} and \fn{RandomCrop} & Shuffling's cost is in the scattered reads, not in \fn{randperm} \\
+06 Autograd & \fn{unbroadcast} and the rule of every function of Modules 01 to 04; the engine, \fn{backward!}, is given
+& The walk back costs 1.4 to 1.5 times the forward pass, half of it the gradient of the data, computed and not used \\
+07 Optimisers & SGD with momentum and weight decay, Adam and AdamW: \fn{init}, \fn{apply!}, \fn{update!} & 8, 12 and 16
+bytes per parameter; Julia's checked \fn{sqrt} keeps Adam's loop from the vector instructions \\
+08 Training & A cosine schedule, clipping by the global norm, \fn{Trainer}, \fn{train\_epoch!} with gradient
+accumulation, \fn{evaluate}, checkpoints & Accumulation's memory and time; a checkpoint resumed bit for bit \\
+09 Convolutions & \fn{conv2d}, \fn{Conv2d}, max and average pooling, \fn{BatchNorm2d}, \fn{simple\_cnn} & A CNN of
+1,298 parameters finds bars where a dense network of 4,706 guesses; im2col 28 times faster than the loops, for 7.91
+times the input's memory \\
+10 Tokenisation & \fn{CharTokeniser}, byte-pair encoding: \fn{count\_pairs}, \fn{merge\_pair!}, \fn{train!},
+\fn{apply\_merges}, \fn{encode}, \fn{decode} & BPE of 4,000 tokens: 3.69 characters a token, 13.5 times less attention
+than characters, for a table 29 times as large; encoding by ranks 91 times faster than the replay of merges \\
+11 Embeddings & \fn{embedding\_lookup} and its scatter-add rule, \fn{Embedding}, learned and sinusoidal positions,
+\fn{EmbeddingLayer}, \fn{pad\_sequences} & A lookup 11 to 262 times faster than the one-hot product; a dense walk back
+writes a table of GPT-2's size, 154.4 MB, for a batch that uses 1.88\% of it \\
+12 Attention & Scores, scaling, causal and padding masks, \fn{scaled\_dot\_product\_attention}, \fn{split\_heads},
+\fn{MultiHeadAttention} & Why the scores are divided by $\sqrt{d}$; the time and memory of attention as the sequence
+grows: a forward pass allocates five to seven times the memory of its attention weights \\
+13 Transformers & \fn{layernorm}, \fn{LayerNorm}, \fn{MLP}, the pre-norm \fn{TransformerBlock}, \fn{GPT},
+\fn{next\_token\_loss}, \fn{generate} & Where the parameters are, at GPT-2's sizes; the gradient the residual stream
+carries through 16 blocks, against blocks without it; generation without a cache \\
+14 Profiling & \fn{count\_flops}, \fn{arithmetic\_intensity}, \fn{measure\_latency}, \fn{training\_memory},
+\fn{profile} & The roofline of the learner's machine, with a \fn{Linear} layer placed on it at batches from 1 to 512; a
+GPT timed part by part beside its share of the operations \\
+15 Quantisation & Scale and zero point, \fn{QuantisedArray} of \fn{Int8} codes, \fn{integer\_matmul} accumulated in
+\fn{Int32}, \fn{QuantisedLinear} (W8A32 and W8A8), calibration & Error against bits; outliers and a range for each
+row; a classifier's accuracy, bytes and time down to 4 bits: 3.5 times fewer bytes, no time saved \\
+16 Compression & Magnitude and structured pruning, masks kept through fine-tuning, low rank by the SVD,
+\fn{distillation\_loss} & Pruning's unchanged time in dense storage; the rank that keeps the accuracy; a student taught
+by labels against a teacher at three temperatures \\
+17 Acceleration & The loop in memory order, \fn{tiled\_matmul}, \fn{blas\_matmul}, \fn{fused\_gelu},
+\fn{im2col\_conv2d}, \fn{accelerate} & Each product from Module 01's loop to BLAS, on one thread and on all; the
+classifier of Modules 15 and 16, accelerated, 37.3 times faster \\
+18 Memoisation & \fn{KVCache}, \fn{causal\_offset\_mask}, \fn{cached\_attention!}, \fn{generate\_cached}, which gives
+exactly the tokens of \fn{generate} & The cache's memory for GPT-2 small, Llama 2 7B and Llama 3 8B; a step's time as
+the context grows; a prefill pass against decoding steps \\
+19 Benchmarking & Confidence intervals, \fn{benchmark}, \fn{compare\_timings} in random pairs, McNemar's test,
+\fn{pareto\_frontier} & Pruned and accelerated, 64.86 times faster; a timing's maximum 18.4 times its median; a program
+against itself unresolved in 20 comparisons of 20 \\
+20 Capstone & \fn{benchmark\_model}, the five events and their \fn{standings}, a \fn{submission} validated and saved as
+TOML & The winner answers in 1.0~\textmu s against 17.6, 9.02 times smaller, 1.0 point less accurate, a difference McNemar's
+test leaves unresolved; the first call, compiled, 24,849 times the second \\
+\end{longtable}}
+
+\nmsection{How it was checked}
+Each module's tests run against the package in a module of their own, which sees only the names Spinther exports, as a
+learner's notebook does: 139 test cells across the twenty modules. Every gradient rule of Module 06, and the rules of
+convolution, pooling and batch normalisation (Module 09) and of layer normalisation (Module 13), is checked against
+finite differences; Module 06's tests go up to the gradient of a network of two layers. The rule of
+\fn{embedding\_lookup} is checked on values worked out by hand, and those of \fn{blas\_matmul} and \fn{im2col\_conv2d}
+against the gradients of Module 01's \fn{matmul} and Module 09's \fn{conv2d}. Module 18's \fn{generate\_cached} gives the tokens of Module 13's \fn{generate}, greedy and sampled; Module 20's
+submission is written as TOML and read back equal. The package's test suite runs the tests of all twenty modules and
+checks that every notebook, every file of \fn{src/} and every file of tests is the one \fn{scripts/build\_course.jl}
+writes from its course file. Each module's course file was run from the first cell to the last, and its notebook
+with the exercises unwritten, to see them stop with ``Not written yet''.
+
+\nmsection{Read in the Textbook}\label{sec:textbook}
+Each module names the sections, and the pages of the PDF, of \emph{Introduction to Machine Learning Systems}
+(\nmcite{reddi2026}{Reddi, 2026}), version 0.8.3, that treat what it builds; the modules on words name chapters of
+\emph{Speech and Language Processing} (\nmcite{jurafsky2026}{Jurafsky and Martin, 2026}), the draft of 19 August 2026:
+tokens and byte-pair encoding for Module 10, embeddings for Module 11, attention and transformers for Modules 12 and
+13. The books' section titles are written in British spelling, as the course is.
+
+\nmpart{A timeline of the modules}
+
+\nmsection{The order of building and the order of history}
+The modules follow the order in which a framework is built: a tensor before a layer, a gradient before an optimiser,
+attention before a transformer. History did not. Gradient descent is older than the computer, and the attention of
+Module 12 came a quarter of a century after the convolutions of Module 09. Set beside the work in which its idea first
+appeared, each module is a step in a story that runs from Cauchy's method of 1847 to the key-value caches of the
+2020s, most of it in the decades since the name \emph{artificial intelligence} was proposed for a summer project at
+Dartmouth College in 1956 (\nmcite{mccarthy2006}{McCarthy et al., 2006}). The table gives that story in order of
+the years; the sections after it tell it by period. Where the credit for an idea is disputed, the sections give the
+contributions, with their sources, and leave the dispute to them.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{11mm}>{\raggedright\arraybackslash}p{118mm}>{\raggedright\arraybackslash}p{33mm}@{}}
+\toprule
+\textbf{Year} & \textbf{Work} & \textbf{Module} \\ \midrule
+\endhead
+\bottomrule
+\endfoot
+\yr{1847} & Cauchy's method of steepest descent, for systems of equations (\nmcite{cauchy1847}{Cauchy, 1847}) & \md{07} Optimisers \\
+\yr{1908} & The $t$ distribution of a mean from few observations (\nmcite{student1908}{Student, 1908}) & \md{19} Benchmarking \\
+\yr{1936} & The best approximation of a matrix of lower rank (\nmcite{eckart1936}{Eckart and Young, 1936}) & \md{16} Compression \\
+\yr{1943} & A neuron as a threshold unit computing logical functions (\nmcite{mcculloch1943}{McCulloch and Pitts, 1943}) & \md{02} Activations \\
+\yr{1947} & A test for two classifiers on the same cases (\nmcite{mcnemar1947}{McNemar, 1947}) & \md{19} Benchmarking \\
+\yr{1948} & Information and its measure; English approximated by letters and pairs of letters (\nmcite{shannon1948}{Shannon, 1948}); the signal-to-noise ratio of quantisation (\nmcite{oliver1948}{Oliver, Pierce and Shannon, 1948}) & \md{04} Losses, \md{10} Tokenisation, \md{15} Quantisation \\
+\yr{1951} & Stochastic approximation: steps on noisy estimates of a gradient (\nmcite{robbins1951}{Robbins and Monro, 1951}) & \md{05} DataLoader, \md{07} Optimisers \\
+\yr{1956} & The Dartmouth summer project on artificial intelligence (\nmcite{mccarthy2006}{McCarthy et al., 2006}) & \\
+\yr{1958} & The perceptron, whose weights are learnt from examples (\nmcite{rosenblatt1958}{Rosenblatt, 1958}); the logistic model of a binary outcome (\nmcite{cox1958}{Cox, 1958}) & \md{03} Layers, \md{04} Losses \\
+\yr{1960} & ADALINE and the least-mean-squares rule (\nmcite{widrow1960}{Widrow and Hoff, 1960}) & \md{04} Losses \\
+\yr{1961} & $L = \lambda W$: the items in a system, their rate and their time in it (\nmcite{little1961}{Little, 1961}) & \md{20} Capstone \\
+\yr{1962} & Receptive fields in the visual cortex (\nmcite{hubel1962}{Hubel and Wiesel, 1962}); a language of arrays (\nmcite{iverson1962}{Iverson, 1962}) & \md{09} Convolutions, \md{01} Tensor \\
+\yr{1964} & Automatic differentiation, forward mode (\nmcite{wengert1964}{Wengert, 1964}); the heavy ball, momentum (\nmcite{polyak1964}{Polyak, 1964}) & \md{06} Autograd, \md{07} Optimisers \\
+\yr{1967} & The limit a part left unchanged sets on a speedup (\nmcite{amdahl1967}{Amdahl, 1967}) & \md{14} Profiling \\
+\yr{1968} & Memo functions: a result kept so it is not computed again (\nmcite{michie1968}{Michie, 1968}) & \md{18} Memoisation \\
+\yr{1969} & \emph{Perceptrons}: what a single layer cannot compute (\nmcite{minsky1969}{Minsky and Papert, 1969}) & \md{03} Layers \\
+\yr{1970} & The reverse mode of automatic differentiation (\nmcite{linnainmaa1970}{Linnainmaa, 1970}) & \md{06} Autograd \\
+\yr{1974} & Reverse-mode derivatives proposed for training models (\nmcite{werbos1974}{Werbos, 1974}) & \md{06} Autograd \\
+\yr{1979} & The Basic Linear Algebra Subprograms, BLAS (\nmcite{lawson1979}{Lawson et al., 1979}) & \md{17} Acceleration \\
+\yr{1980} & The neocognitron: layers of local features and pooling (\nmcite{fukushima1980}{Fukushima, 1980}) & \md{09} Convolutions \\
+\yr{1986} & Back-propagation learns internal representations (\nmcite{rumelhart1986}{Rumelhart, Hinton and Williams, 1986}) & \md{06} Autograd, \md{08} Training \\
+\yr{1989} & A convolutional network trained by back-propagation on handwritten zip codes (\nmcite{lecun1989}{LeCun et al., 1989}) & \md{09} Convolutions \\
+\yr{1990} & Softmax, named and given a probabilistic reading (\nmcite{bridle1990}{Bridle, 1990}); optimal brain damage, pruning by the effect on the loss (\nmcite{lecun1990}{LeCun, Denker and Solla, 1990}); Level 3 BLAS, products of matrices (\nmcite{dongarra1990}{Dongarra et al., 1990}) & \md{02} Activations, \md{16} Compression, \md{17} Acceleration \\
+\yr{1994} & Byte-pair encoding, for compression (\nmcite{gage1994}{Gage, 1994}) & \md{10} Tokenisation \\
+\yr{1998} & LeNet-5 and the recognition of documents (\nmcite{lecun1998}{LeCun et al., 1998}); LeCun's initialisation (\nmcite{lecun1998b}{LeCun et al., 1998b}); tests for comparing learners (\nmcite{dietterich1998}{Dietterich, 1998}) & \md{09} Convolutions, \md{03} Layers, \md{19} Benchmarking \\
+\yr{2003} & A neural language model with learned word vectors (\nmcite{bengio2003}{Bengio et al., 2003}) & \md{11} Embeddings \\
+\yr{2006} & Convolutions as one matrix product, by unfolding (\nmcite{chellapilla2006}{Chellapilla, Puri and Simard, 2006}); model compression, a small model taught by a large one (\nmcite{bucilua2006}{Buciluă, Caruana and Niculescu-Mizil, 2006}) & \md{17} Acceleration, \md{16} Compression \\
+\yr{2009} & ImageNet (\nmcite{deng2009}{Deng et al., 2009}); deep networks trained on graphics processors (\nmcite{raina2009}{Raina, Madhavan and Ng, 2009}); the roofline model (\nmcite{williams2009}{Williams, Waterman and Patterson, 2009}) & \md{05} DataLoader, \md{17} Acceleration, \md{14} Profiling \\
+\yr{2010} & Glorot's initialisation (\nmcite{glorot2010}{Glorot and Bengio, 2010}); the rectified linear unit (\nmcite{nair2010}{Nair and Hinton, 2010}) & \md{11} Embeddings, \md{02} Activations \\
+\yr{2011} & Networks run in 8-bit integers on processors (\nmcite{vanhoucke2011}{Vanhoucke, Senior and Mao, 2011}) & \md{15} Quantisation \\
+\yr{2012} & AlexNet wins ImageNet, trained on two GPUs with ReLU, dropout, crops and flips (\nmcite{krizhevsky2012}{Krizhevsky, Sutskever and Hinton, 2012}) & \md{05} DataLoader, \md{09} Convolutions \\
+\yr{2013} & Word vectors at scale, word2vec (\nmcite{mikolov2013}{Mikolov et al., 2013}); clipping the norm of the gradient (\nmcite{pascanu2013}{Pascanu, Mikolov and Bengio, 2013}) & \md{11} Embeddings, \md{08} Training \\
+\yr{2014} & Dropout (\nmcite{srivastava2014}{Srivastava et al., 2014}); attention, for translation (\nmcite{bahdanau2015}{Bahdanau, Cho and Bengio, 2015}) & \md{03} Layers, \md{12} Attention \\
+\yr{2015} & Adam (\nmcite{kingma2015}{Kingma and Ba, 2015}); batch normalisation (\nmcite{ioffe2015}{Ioffe and Szegedy, 2015}); He's initialisation (\nmcite{he2015}{He et al., 2015}); pruning and retraining (\nmcite{han2015}{Han et al., 2015}); distillation (\nmcite{hinton2015}{Hinton, Vinyals and Dean, 2015}) & \md{07} Optimisers, \md{09} Convolutions, \md{03} Layers, \md{16} Compression \\
+\yr{2016} & Residual networks (\nmcite{he2016}{He et al., 2016}); layer normalisation (\nmcite{ba2016}{Ba, Kiros and Hinton, 2016}); GELU (\nmcite{hendrycks2016}{Hendrycks and Gimpel, 2016}); subword units by byte-pair encoding (\nmcite{sennrich2016}{Sennrich, Haddow and Birch, 2016}); benchmarking in noisy environments, in Julia (\nmcite{chen2016}{Chen and Revels, 2016}) & \md{13} Transformers, \md{02} Activations, \md{10} Tokenisation, \md{19} Benchmarking \\
+\yr{2017} & The transformer: scaled dot-product attention, multiple heads, sinusoidal positions (\nmcite{vaswani2017}{Vaswani et al., 2017}); a cosine schedule with restarts (\nmcite{loshchilov2017}{Loshchilov and Hutter, 2017}) & \md{12} Attention, \md{13} Transformers, \md{11} Embeddings, \md{08} Training \\
+\yr{2018} & Generative pre-training, GPT (\nmcite{radford2018}{Radford et al., 2018}); quantisation for integer-only inference (\nmcite{jacob2018}{Jacob et al., 2018}) & \md{13} Transformers, \md{15} Quantisation \\
+\yr{2019} & GPT-2 and its byte-level BPE (\nmcite{radford2019}{Radford et al., 2019}); AdamW (\nmcite{loshchilov2019}{Loshchilov and Hutter, 2019}); multi-query attention for faster decoding (\nmcite{shazeer2019}{Shazeer, 2019}) & \md{13} Transformers, \md{10} Tokenisation, \md{07} Optimisers, \md{18} Memoisation \\
+\yr{2020} & Pre-norm transformers (\nmcite{xiong2020}{Xiong et al., 2020}); GPT-3 (\nmcite{brown2020}{Brown et al., 2020}); MLPerf (\nmcite{mattson2020}{Mattson et al., 2020}; \nmcite{reddi2020}{Reddi et al., 2020}) & \md{13} Transformers, \md{20} Capstone \\
+\yr{2021} & The hardware lottery (\nmcite{hooker2021}{Hooker, 2021}) & \md{17} Acceleration \\
+\yr{2022} & 8-bit products for large transformers (\nmcite{dettmers2022}{Dettmers et al., 2022}); FlashAttention (\nmcite{dao2022}{Dao et al., 2022}) & \md{15} Quantisation, \md{12} Attention \\
+\yr{2023} & Grouped-query attention (\nmcite{ainslie2023}{Ainslie et al., 2023}); the cost of transformer inference (\nmcite{pope2023}{Pope et al., 2023}); paged key-value caches (\nmcite{kwon2023}{Kwon et al., 2023}) & \md{18} Memoisation \\
+\end{longtable}}
+
+\nmsection{The first neurons, 1943 to 1969}
+\nmcite{mcculloch1943}{McCulloch and Pitts (1943)} described a neuron as a threshold unit: it sums its weighted
+inputs and fires when the sum passes a threshold, and networks of such units compute any function of logic. Their
+neurons did not learn. \nmcite{rosenblatt1958}{Rosenblatt (1958)} gave the unit a rule by which its weights are learnt
+from examples, the perceptron, and \nmcite{widrow1960}{Widrow and Hoff (1960)} trained a similar unit, ADALINE, by
+lowering its squared error a step at a time, the rule of least mean squares. Module 03's \fn{Linear} is the weighted sum
+of these units, Module 02's activations their thresholds made smooth, and Module 04's mean squared error the loss
+Widrow and Hoff lowered.
+
+\nmcite{minsky1969}{Minsky and Papert (1969)} showed what a single layer of such units cannot compute, among it
+parity, of which the exclusive or of two inputs is the smallest case. A layer more computes it; what was missing was a
+way to train the weights of the layers hidden inside a network. Their book is often linked to the fall in funding for
+neural networks in the 1970s; \nmcite{olazaran1996}{Olazaran (1996)} studied how that account of the controversy was
+formed.
+
+\nmsection{Learning by gradients, 1847 to 1986}
+Every module from 06 on rests on gradients. \nmcite{cauchy1847}{Cauchy (1847)} proposed moving against the gradient
+to solve systems of equations; \nmcite{robbins1951}{Robbins and Monro (1951)} showed that steps on noisy estimates of
+it still converge, which is what a mini-batch of Module 05 gives; and \nmcite{polyak1964}{Polyak (1964)} added
+momentum, the heavy ball, the first rule of Module 07.
+
+Computing the gradient of a long chain of operations is automatic differentiation. \nmcite{wengert1964}{Wengert
+(1964)} computed derivatives forward, with the values. \nmcite{linnainmaa1970}{Linnainmaa (1970)} gave the reverse
+mode, which computes the gradient of one output with respect to all inputs in one walk back through the operations, for
+a cost a small multiple of the computation itself (\nmcite{linnainmaa1976}{Linnainmaa, 1976}).
+\nmcite{werbos1974}{Werbos (1974)} proposed derivatives computed this way for training models, among them networks, and
+set out their use for networks in \nmcite{werbos1982}{Werbos (1982)}. \nmcite{rumelhart1986}{Rumelhart, Hinton and
+Williams (1986)} showed that back-propagation trains the hidden units of a network to represent features of the task
+no one gave them, and their paper made the method widely used. \nmcite{griewank2012}{Griewank (2012)} and
+\nmcite{schmidhuber2015}{Schmidhuber (2015)} trace who contributed what. Module 06 is this reverse mode: each function
+records its step, and \fn{backward!} walks the record back. Its analysis measures the cost the theory gives: the walk
+back took 1.4 to 1.5 times the forward pass.
+
+Adam (\nmcite{kingma2015}{Kingma and Ba, 2015}) scales each parameter's step by running estimates of its gradient's
+moments, and AdamW (\nmcite{loshchilov2019}{Loshchilov and Hutter, 2019}) takes the decay of the weights out of that
+scaling; one of Module 07's tests shows Adam dividing away a decay that AdamW keeps.
+
+\nmsection{The slow periods}
+The field's progress has not been steady. In the United Kingdom, a report for the Science Research Council
+(\nmcite{lighthill1973}{Lighthill, 1973}) judged that artificial intelligence had not met its promises, and support for
+it was cut. In the late 1980s the market for expert systems and for the machines built to run them collapsed
+(\nmcite{crevier1993}{Crevier, 1993}; \nmcite{nilsson2009}{Nilsson, 2009}). Periods of reduced funding and interest
+such as these are called the winters of artificial intelligence.
+
+Neural networks met a problem of their own. \nmcite{hochreiter1991}{Hochreiter (1991)} and \nmcite{bengio1994}{Bengio,
+Simard and Frasconi (1994)} showed that a gradient carried back through many layers or steps of time shrinks or grows
+geometrically, so that deep and recurrent networks learnt slowly or not at all. Module 03 measures the signal through
+eight layers with two initialisations, and Module 13 the gradient through sixteen blocks with and without residual
+connections: two of the answers that came later. Others were layer-by-layer pre-training (\nmcite{hinton2006}{Hinton,
+Osindero and Teh, 2006}), initialisations scaled to the layers (\nmcite{glorot2010}{Glorot and Bengio, 2010};
+\nmcite{he2015}{He et al., 2015}), the rectified linear unit (\nmcite{nair2010}{Nair and Hinton, 2010}) and
+normalisation (\nmcite{ioffe2015}{Ioffe and Szegedy, 2015}).
+
+The other answers were data and computation. Networks were run on graphics processors from the mid-2000s
+(\nmcite{oh2004}{Oh and Jung, 2004}; \nmcite{raina2009}{Raina, Madhavan and Ng, 2009}), and ImageNet
+(\nmcite{deng2009}{Deng et al., 2009}) gave a million labelled images. \nmcite{hooker2021}{Hooker (2021)} argues that
+which ideas succeed depends in part on whether the hardware of their time suits them.
+
+\nmsection{Seeing, 1962 to 2015}
+\nmcite{hubel1962}{Hubel and Wiesel (1962)} found cells in the visual cortex of the cat that respond to features in a
+small region of the visual field, and cells that respond to the same feature anywhere in a larger one. The neocognitron
+(\nmcite{fukushima1980}{Fukushima, 1980}) built layers on that pattern: local features, then pooling over position.
+\nmcite{lecun1989}{LeCun et al. (1989)} trained such a network by back-propagation, its weights shared across the image,
+to read handwritten zip codes, and LeNet-5 (\nmcite{lecun1998}{LeCun et al., 1998}) read cheques. These are Module 09's
+\fn{conv2d} and its pools; its analysis trains a network of 1,298 parameters that finds bars in the half of an image it
+was not trained on, where a dense network of 4,706 guesses.
+
+AlexNet (\nmcite{krizhevsky2012}{Krizhevsky, Sutskever and Hinton, 2012}) won the ImageNet competition of 2012 with a
+top-5 error of 15.3\%, against 26.2\% for the next entry. It brought together most of what Modules 02 to 09 build:
+rectified linear units, dropout, random crops and horizontal flips of the training images, which are Module 05's
+\fn{RandomCrop} and \fn{RandomHorizontalFlip}, and convolutions run on two graphics processors. Convolutions became one
+matrix product by unfolding the image (\nmcite{chellapilla2006}{Chellapilla, Puri and Simard, 2006}), Module 17's
+\fn{im2col\_conv2d}, and batch normalisation (\nmcite{ioffe2015}{Ioffe and Szegedy, 2015}) is Module 09's
+\fn{BatchNorm2d}.
+
+\nmsection{Words, 1948 to 2016}
+\nmcite{shannon1948}{Shannon (1948)} measured information and approximated English by sequences of letters, each drawn
+given the ones before: a model of language by characters, as Module 10's \fn{CharTokeniser} begins. Byte-pair encoding
+was a method of compression (\nmcite{gage1994}{Gage, 1994}): replace the most frequent pair of bytes by a new symbol,
+and repeat. \nmcite{sennrich2016}{Sennrich, Haddow and Birch (2016)} used it to cut words into subwords for
+translation, and GPT-2 applied it to bytes (\nmcite{radford2019}{Radford et al., 2019}); Module 10 trains it.
+
+\nmcite{bengio2003}{Bengio et al. (2003)} gave each word a vector learnt with the network, a column of Module 11's
+table, and \nmcite{mikolov2013}{Mikolov et al. (2013)} learnt such vectors from billions of words. Module 11's
+analysis shows why the lookup is a gather, not a product: 11 to 262 times faster than multiplying by one-hot vectors.
+
+\nmsection{Attention, 2014 to 2020}
+Translation by recurrent networks squeezed a sentence into one vector. \nmcite{bahdanau2015}{Bahdanau, Cho and Bengio
+(2015)} let the decoder weigh every word of the source at each step: attention. The transformer
+(\nmcite{vaswani2017}{Vaswani et al., 2017}) kept the attention and dropped the recurrence: scaled dot-product
+attention, several heads, positions added as sinusoids, and blocks with residual connections
+(\nmcite{he2016}{He et al., 2016}) and layer normalisation (\nmcite{ba2016}{Ba, Kiros and Hinton, 2016}). Modules 12 and
+13 build these pieces, with the normalisation before each sublayer, as \nmcite{xiong2020}{Xiong et al. (2020)} found
+trains without the warm-up the original arrangement needed.
+
+GPT (\nmcite{radford2018}{Radford et al., 2018}) trained a stack of such blocks, with the causal mask, to predict the
+next token of unlabelled text, then adapted it to tasks; GPT-2 (\nmcite{radford2019}{Radford et al., 2019}) and GPT-3
+(\nmcite{brown2020}{Brown et al., 2020}) scaled the same design, the last to 175 billion parameters. Module 13's
+\fn{GPT} is that design at a size a laptop trains in seconds; its Aha moment trains one that writes its sentence back.
+
+\nmsection{Making models run}
+The last seven modules measure and shrink what the first thirteen built, and their ideas come from computing at large
+as much as from machine learning. \textbf{Profiling} (Module 14) places each layer on the roofline of the machine
+(\nmcite{williams2009}{Williams, Waterman and Patterson, 2009}), bound by its arithmetic or by its memory, and
+Amdahl's law (\nmcite{amdahl1967}{Amdahl, 1967}) says what a faster part can save. \textbf{Quantisation} (Module 15)
+goes back to the coding of signals (\nmcite{oliver1948}{Oliver, Pierce and Shannon, 1948}), whose six decibels of
+signal for each bit the module measures; networks were run in 8-bit integers by \nmcite{vanhoucke2011}{Vanhoucke,
+Senior and Mao (2011)}, integer-only by \nmcite{jacob2018}{Jacob et al. (2018)}, and large transformers in 8-bit
+products by \nmcite{dettmers2022}{Dettmers et al. (2022)}. \textbf{Compression} (Module 16) prunes weights by their
+effect on the loss (\nmcite{lecun1990}{LeCun, Denker and Solla, 1990}) or their size (\nmcite{han2015}{Han et al.,
+2015}), approximates a matrix by one of lower rank (\nmcite{eckart1936}{Eckart and Young, 1936}), and teaches a small
+model by a large one (\nmcite{bucilua2006}{Buciluă, Caruana and Niculescu-Mizil, 2006}; \nmcite{hinton2015}{Hinton,
+Vinyals and Dean, 2015}).
+
+\textbf{Acceleration} (Module 17) ends in BLAS (\nmcite{lawson1979}{Lawson et al., 1979}; \nmcite{dongarra1990}{Dongarra
+et al., 1990}), whose products of matrices are blocked for each level of the memory (\nmcite{goto2008}{Goto and van de
+Geijn, 2008}). \textbf{Memoisation} (Module 18) has its name from \nmcite{michie1968}{Michie (1968)}, who proposed
+that a function keep its results; a transformer that generates text keeps the keys and values of the tokens it has
+seen, which the causal mask leaves unchanged, and the cost of that cache led to attention with fewer keys and values
+(\nmcite{shazeer2019}{Shazeer, 2019}; \nmcite{ainslie2023}{Ainslie et al., 2023}) and to caches paged as an operating
+system pages memory (\nmcite{kwon2023}{Kwon et al., 2023}). \textbf{Benchmarking} (Module 19) uses Student's $t$
+(\nmcite{student1908}{Student, 1908}) and McNemar's test (\nmcite{mcnemar1947}{McNemar, 1947};
+\nmcite{dietterich1998}{Dietterich, 1998}), and measures as BenchmarkTools.jl does
+(\nmcite{chen2016}{Chen and Revels, 2016}). The \textbf{Capstone} (Module 20) ranks models in events in the manner of
+MLPerf (\nmcite{mattson2020}{Mattson et al., 2020}; \nmcite{reddi2020}{Reddi et al., 2020}), and its analysis of
+latency against throughput is Little's law (\nmcite{little1961}{Little, 1961}).
+
+\nmsection{Beyond the course}
+The twenty modules reach the GPT of 2018 to 2020 and the systems that serve it. Several turns of the story lie beyond
+them, each a possible module in which a reader would build the idea at a size a laptop can train:
+\begin{itemize}
+\item \textbf{Recurrent networks and their memory}: the long short-term memory (\nmcite{hochreiter1997}{Hochreiter and
+  Schmidhuber, 1997}), the answer to the vanishing gradient in time.
+\item \textbf{Learning from reward}: temporal differences in backgammon (\nmcite{tesauro1995}{Tesauro, 1995}), deep
+  Q-networks on Atari games (\nmcite{mnih2015}{Mnih et al., 2015}) and AlphaGo (\nmcite{silver2016}{Silver et al.,
+  2016}).
+\item \textbf{Scale}: the laws by which a model's loss falls with its parameters, data and computation
+  (\nmcite{kaplan2020}{Kaplan et al., 2020}), and the balance of parameters and data for a budget
+  (\nmcite{hoffmann2022}{Hoffmann et al., 2022}).
+\item \textbf{Learning from people}: preferences between answers as a reward (\nmcite{christiano2017}{Christiano et
+  al., 2017}), used to train language models to follow instructions (\nmcite{ouyang2022}{Ouyang et al., 2022}).
+\item \textbf{Reasoning}: steps of thought written before an answer (\nmcite{wei2022}{Wei et al., 2022}), and models
+  trained by reinforcement learning to write them (\nmcite{openai2024}{OpenAI, 2024};
+  \nmcite{deepseek2025}{DeepSeek-AI, 2025}).
+\end{itemize}
+
+\nmbackmatter
+\nmbacksection{References}
+{\footnotesize\raggedright\setlength{\parskip}{1pt}
+\nmref{ainslie2023}{Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F. and Sanghai, S. (2023). GQA: training generalized multi-query transformer models from multi-head checkpoints. \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, 4895--4901. \nmdoi{10.18653/v1/2023.emnlp-main.298}}
+\nmref{amdahl1967}{Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. \emph{Proceedings of the April 18--20, 1967, Spring Joint Computer Conference (AFIPS '67)}, 483--485. \nmdoi{10.1145/1465482.1465560}}
+\nmref{ba2016}{Ba, J. L., Kiros, J. R. and Hinton, G. E. (2016). Layer normalization. arXiv:1607.06450. \nmdoi{10.48550/arXiv.1607.06450}}
+\nmref{bahdanau2015}{Bahdanau, D., Cho, K. and Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. \emph{International Conference on Learning Representations (ICLR 2015)}. arXiv:1409.0473. \nmdoi{10.48550/arXiv.1409.0473}}
+\nmref{bengio1994}{Bengio, Y., Simard, P. and Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. \emph{IEEE Transactions on Neural Networks}, 5(2), 157--166. \nmdoi{10.1109/72.279181}}
+\nmref{bengio2003}{Bengio, Y., Ducharme, R., Vincent, P. and Jauvin, C. (2003). A neural probabilistic language model. \emph{Journal of Machine Learning Research}, 3, 1137--1155. \url{https://www.jmlr.org/papers/v3/bengio03a.html}}
+\nmref{bridle1990}{Bridle, J. S. (1990). Probabilistic interpretation of feedforward classification network outputs, with relationships to statistical pattern recognition. In F. Fogelman Soulié and J. Hérault (eds.), \emph{Neurocomputing}, NATO ASI Series F 68, 227--236. Springer. \href{https://doi.org/10.1007/978-3-642-76153-9_28}{\color{pblue}doi:10.1007/978-3-642-76153-9\_28}}
+\nmref{brown2020}{Brown, T. B., Mann, B., Ryder, N. et al. (2020). Language models are few-shot learners. \emph{Advances in Neural Information Processing Systems 33 (NeurIPS 2020)}. arXiv:2005.14165. \nmdoi{10.48550/arXiv.2005.14165}}
+\nmref{bucilua2006}{Buciluă, C., Caruana, R. and Niculescu-Mizil, A. (2006). Model compression. \emph{Proceedings of the 12th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 535--541. \nmdoi{10.1145/1150402.1150464}}
+\nmref{cauchy1847}{Cauchy, A. (1847). Méthode générale pour la résolution des systèmes d'équations simultanées. \emph{Comptes rendus hebdomadaires des séances de l'Académie des sciences}, 25, 536--538.}
+\nmref{chellapilla2006}{Chellapilla, K., Puri, S. and Simard, P. (2006). High performance convolutional neural networks for document processing. \emph{Tenth International Workshop on Frontiers in Handwriting Recognition}. \url{https://inria.hal.science/inria-00112631}}
+\nmref{chen2016}{Chen, J. and Revels, J. (2016). Robust benchmarking in noisy environments. arXiv:1608.04295. \nmdoi{10.48550/arXiv.1608.04295}}
+\nmref{christiano2017}{Christiano, P. F., Leike, J., Brown, T. B., Martic, M., Legg, S. and Amodei, D. (2017). Deep reinforcement learning from human preferences. \emph{Advances in Neural Information Processing Systems 30 (NIPS 2017)}. arXiv:1706.03741. \nmdoi{10.48550/arXiv.1706.03741}}
+\nmref{cox1958}{Cox, D. R. (1958). The regression analysis of binary sequences. \emph{Journal of the Royal Statistical Society, Series B}, 20(2), 215--242. \nmdoi{10.1111/j.2517-6161.1958.tb00292.x}}
+\nmref{crevier1993}{Crevier, D. (1993). \emph{AI: The Tumultuous History of the Search for Artificial Intelligence}. Basic Books.}
+\nmref{dao2022}{Dao, T., Fu, D. Y., Ermon, S., Rudra, A. and Ré, C. (2022). FlashAttention: fast and memory-efficient exact attention with IO-awareness. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2205.14135. \nmdoi{10.48550/arXiv.2205.14135}}
+\nmref{deepseek2025}{DeepSeek-AI (2025). DeepSeek-R1: incentivizing reasoning capability in LLMs via reinforcement learning. arXiv:2501.12948. \nmdoi{10.48550/arXiv.2501.12948}}
+\nmref{deng2009}{Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K. and Fei-Fei, L. (2009). ImageNet: a large-scale hierarchical image database. \emph{2009 IEEE Conference on Computer Vision and Pattern Recognition}, 248--255. \nmdoi{10.1109/CVPR.2009.5206848}}
+\nmref{dettmers2022}{Dettmers, T., Lewis, M., Belkada, Y. and Zettlemoyer, L. (2022). LLM.int8(): 8-bit matrix multiplication for transformers at scale. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2208.07339. \nmdoi{10.48550/arXiv.2208.07339}}
+\nmref{dietterich1998}{Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. \emph{Neural Computation}, 10(7), 1895--1923. \nmdoi{10.1162/089976698300017197}}
+\nmref{dongarra1990}{Dongarra, J. J., Du Croz, J., Hammarling, S. and Duff, I. S. (1990). A set of level 3 basic linear algebra subprograms. \emph{ACM Transactions on Mathematical Software}, 16(1), 1--17. \nmdoi{10.1145/77626.79170}}
+\nmref{eckart1936}{Eckart, C. and Young, G. (1936). The approximation of one matrix by another of lower rank. \emph{Psychometrika}, 1(3), 211--218. \nmdoi{10.1007/BF02288367}}
+\nmref{fukushima1980}{Fukushima, K. (1980). Neocognitron: a self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position. \emph{Biological Cybernetics}, 36(4), 193--202. \nmdoi{10.1007/BF00344251}}
+\nmref{gage1994}{Gage, P. (1994). A new algorithm for data compression. \emph{The C Users Journal}, 12(2), 23--38.}
+\nmref{glorot2010}{Glorot, X. and Bengio, Y. (2010). Understanding the difficulty of training deep feedforward neural networks. \emph{Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics}, PMLR 9, 249--256. \url{https://proceedings.mlr.press/v9/glorot10a.html}}
+\nmref{goto2008}{Goto, K. and van de Geijn, R. A. (2008). Anatomy of high-performance matrix multiplication. \emph{ACM Transactions on Mathematical Software}, 34(3), 12:1--12:25. \nmdoi{10.1145/1356052.1356053}}
+\nmref{griewank2012}{Griewank, A. (2012). Who invented the reverse mode of differentiation? \emph{Documenta Mathematica}, Extra Volume ISMP, 389--400. \nmdoi{10.4171/DMS/6/38}}
+\nmref{han2015}{Han, S., Pool, J., Tran, J. and Dally, W. J. (2015). Learning both weights and connections for efficient neural networks. \emph{Advances in Neural Information Processing Systems 28 (NIPS 2015)}. arXiv:1506.02626. \nmdoi{10.48550/arXiv.1506.02626}}
+\nmref{he2015}{He, K., Zhang, X., Ren, S. and Sun, J. (2015). Delving deep into rectifiers: surpassing human-level performance on ImageNet classification. \emph{2015 IEEE International Conference on Computer Vision (ICCV)}, 1026--1034. \nmdoi{10.1109/ICCV.2015.123}}
+\nmref{he2016}{He, K., Zhang, X., Ren, S. and Sun, J. (2016). Deep residual learning for image recognition. \emph{2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 770--778. \nmdoi{10.1109/CVPR.2016.90}}
+\nmref{hendrycks2016}{Hendrycks, D. and Gimpel, K. (2016). Gaussian error linear units (GELUs). arXiv:1606.08415. \nmdoi{10.48550/arXiv.1606.08415}}
+\nmref{hinton2006}{Hinton, G. E., Osindero, S. and Teh, Y.-W. (2006). A fast learning algorithm for deep belief nets. \emph{Neural Computation}, 18(7), 1527--1554. \nmdoi{10.1162/neco.2006.18.7.1527}}
+\nmref{hinton2015}{Hinton, G., Vinyals, O. and Dean, J. (2015). Distilling the knowledge in a neural network. arXiv:1503.02531. \nmdoi{10.48550/arXiv.1503.02531}}
+\nmref{hochreiter1991}{Hochreiter, S. (1991). \emph{Untersuchungen zu dynamischen neuronalen Netzen}. Diploma thesis, Technische Universität München.}
+\nmref{hochreiter1997}{Hochreiter, S. and Schmidhuber, J. (1997). Long short-term memory. \emph{Neural Computation}, 9(8), 1735--1780. \nmdoi{10.1162/neco.1997.9.8.1735}}
+\nmref{hoffmann2022}{Hoffmann, J., Borgeaud, S., Mensch, A. et al. (2022). Training compute-optimal large language models. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2203.15556. \nmdoi{10.48550/arXiv.2203.15556}}
+\nmref{hooker2021}{Hooker, S. (2021). The hardware lottery. \emph{Communications of the ACM}, 64(12), 58--65. \nmdoi{10.1145/3467017}}
+\nmref{hubel1962}{Hubel, D. H. and Wiesel, T. N. (1962). Receptive fields, binocular interaction and functional architecture in the cat's visual cortex. \emph{The Journal of Physiology}, 160(1), 106--154. \nmdoi{10.1113/jphysiol.1962.sp006837}}
+\nmref{ioffe2015}{Ioffe, S. and Szegedy, C. (2015). Batch normalization: accelerating deep network training by reducing internal covariate shift. \emph{Proceedings of the 32nd International Conference on Machine Learning (ICML 2015)}, PMLR 37, 448--456. arXiv:1502.03167. \nmdoi{10.48550/arXiv.1502.03167}}
+\nmref{iverson1962}{Iverson, K. E. (1962). \emph{A Programming Language}. Wiley.}
+\nmref{jacob2018}{Jacob, B., Kligys, S., Chen, B. et al. (2018). Quantization and training of neural networks for efficient integer-arithmetic-only inference. \emph{2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition}, 2704--2713. \nmdoi{10.1109/CVPR.2018.00286}}
+\nmref{jurafsky2026}{Jurafsky, D. and Martin, J. H. (2026). \emph{Speech and Language Processing}, third edition, draft of 19 August 2026. \url{https://web.stanford.edu/~jurafsky/slp3/}}
+\nmref{kaplan2020}{Kaplan, J., McCandlish, S., Henighan, T. et al. (2020). Scaling laws for neural language models. arXiv:2001.08361. \nmdoi{10.48550/arXiv.2001.08361}}
+\nmref{kingma2015}{Kingma, D. P. and Ba, J. (2015). Adam: a method for stochastic optimization. \emph{International Conference on Learning Representations (ICLR 2015)}. arXiv:1412.6980. \nmdoi{10.48550/arXiv.1412.6980}}
+\nmref{krizhevsky2012}{Krizhevsky, A., Sutskever, I. and Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. \emph{Advances in Neural Information Processing Systems 25 (NIPS 2012)}, 1097--1105; reprinted in \emph{Communications of the ACM}, 60(6), 84--90 (2017). \nmdoi{10.1145/3065386}}
+\nmref{kwon2023}{Kwon, W., Li, Z., Zhuang, S. et al. (2023). Efficient memory management for large language model serving with PagedAttention. \emph{Proceedings of the 29th Symposium on Operating Systems Principles (SOSP '23)}, 611--626. \nmdoi{10.1145/3600006.3613165}}
+\nmref{lawson1979}{Lawson, C. L., Hanson, R. J., Kincaid, D. R. and Krogh, F. T. (1979). Basic linear algebra subprograms for Fortran usage. \emph{ACM Transactions on Mathematical Software}, 5(3), 308--323. \nmdoi{10.1145/355841.355847}}
+\nmref{lecun1989}{LeCun, Y., Boser, B., Denker, J. S., Henderson, D., Howard, R. E., Hubbard, W. and Jackel, L. D. (1989). Backpropagation applied to handwritten zip code recognition. \emph{Neural Computation}, 1(4), 541--551. \nmdoi{10.1162/neco.1989.1.4.541}}
+\nmref{lecun1990}{LeCun, Y., Denker, J. S. and Solla, S. A. (1990). Optimal brain damage. \emph{Advances in Neural Information Processing Systems 2}, 598--605.}
+\nmref{lecun1998}{LeCun, Y., Bottou, L., Bengio, Y. and Haffner, P. (1998). Gradient-based learning applied to document recognition. \emph{Proceedings of the IEEE}, 86(11), 2278--2324. \nmdoi{10.1109/5.726791}}
+\nmref{lecun1998b}{LeCun, Y., Bottou, L., Orr, G. B. and Müller, K.-R. (1998b). Efficient BackProp. In G. B. Orr and K.-R. Müller (eds.), \emph{Neural Networks: Tricks of the Trade}, Lecture Notes in Computer Science 1524, 9--50. Springer. \href{https://doi.org/10.1007/3-540-49430-8_2}{\color{pblue}doi:10.1007/3-540-49430-8\_2}}
+\nmref{lighthill1973}{Lighthill, J. (1973). Artificial intelligence: a general survey. In \emph{Artificial Intelligence: a Paper Symposium}. Science Research Council, London.}
+\nmref{linnainmaa1970}{Linnainmaa, S. (1970). \emph{Algoritmin kumulatiivinen pyöristysvirhe yksittäisten pyöristysvirheiden Taylor-kehitelmänä} (The representation of the cumulative rounding error of an algorithm as a Taylor expansion of the local rounding errors). Master's thesis, University of Helsinki.}
+\nmref{linnainmaa1976}{Linnainmaa, S. (1976). Taylor expansion of the accumulated rounding error. \emph{BIT Numerical Mathematics}, 16(2), 146--160. \nmdoi{10.1007/BF01931367}}
+\nmref{little1961}{Little, J. D. C. (1961). A proof for the queuing formula: $L = \lambda W$. \emph{Operations Research}, 9(3), 383--387. \nmdoi{10.1287/opre.9.3.383}}
+\nmref{loshchilov2017}{Loshchilov, I. and Hutter, F. (2017). SGDR: stochastic gradient descent with warm restarts. \emph{International Conference on Learning Representations (ICLR 2017)}. arXiv:1608.03983. \nmdoi{10.48550/arXiv.1608.03983}}
+\nmref{loshchilov2019}{Loshchilov, I. and Hutter, F. (2019). Decoupled weight decay regularization. \emph{International Conference on Learning Representations (ICLR 2019)}. arXiv:1711.05101. \nmdoi{10.48550/arXiv.1711.05101}}
+\nmref{mattson2020}{Mattson, P., Cheng, C., Diamos, G. et al. (2020). MLPerf training benchmark. \emph{Proceedings of Machine Learning and Systems 2 (MLSys 2020)}, 336--349. arXiv:1910.01500. \nmdoi{10.48550/arXiv.1910.01500}}
+\nmref{mccarthy2006}{McCarthy, J., Minsky, M. L., Rochester, N. and Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. \emph{AI Magazine}, 27(4), 12--14. \nmdoi{10.1609/aimag.v27i4.1904}}
+\nmref{mcculloch1943}{McCulloch, W. S. and Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. \emph{The Bulletin of Mathematical Biophysics}, 5(4), 115--133. \nmdoi{10.1007/BF02478259}}
+\nmref{mcnemar1947}{McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. \emph{Psychometrika}, 12(2), 153--157. \nmdoi{10.1007/BF02295996}}
+\nmref{michie1968}{Michie, D. (1968). ``Memo'' functions and machine learning. \emph{Nature}, 218, 19--22. \nmdoi{10.1038/218019a0}}
+\nmref{mikolov2013}{Mikolov, T., Chen, K., Corrado, G. and Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv:1301.3781. \nmdoi{10.48550/arXiv.1301.3781}}
+\nmref{minsky1969}{Minsky, M. and Papert, S. (1969). \emph{Perceptrons: An Introduction to Computational Geometry}. MIT Press.}
+\nmref{mnih2015}{Mnih, V., Kavukcuoglu, K., Silver, D. et al. (2015). Human-level control through deep reinforcement learning. \emph{Nature}, 518, 529--533. \nmdoi{10.1038/nature14236}}
+\nmref{nair2010}{Nair, V. and Hinton, G. E. (2010). Rectified linear units improve restricted Boltzmann machines. \emph{Proceedings of the 27th International Conference on Machine Learning (ICML 2010)}, 807--814.}
+\nmref{nilsson2009}{Nilsson, N. J. (2009). \emph{The Quest for Artificial Intelligence: A History of Ideas and Achievements}. Cambridge University Press. \nmdoi{10.1017/CBO9780511819346}}
+\nmref{oh2004}{Oh, K.-S. and Jung, K. (2004). GPU implementation of neural networks. \emph{Pattern Recognition}, 37(6), 1311--1314. \nmdoi{10.1016/j.patcog.2004.01.013}}
+\nmref{olazaran1996}{Olazaran, M. (1996). A sociological study of the official history of the perceptrons controversy. \emph{Social Studies of Science}, 26(3), 611--659. \nmdoi{10.1177/030631296026003005}}
+\nmref{oliver1948}{Oliver, B. M., Pierce, J. R. and Shannon, C. E. (1948). The philosophy of PCM. \emph{Proceedings of the IRE}, 36(11), 1324--1331. \nmdoi{10.1109/JRPROC.1948.231941}}
+\nmref{openai2024}{OpenAI (2024). Learning to reason with LLMs. 12 September 2024. \url{https://openai.com/index/learning-to-reason-with-llms/}}
+\nmref{ouyang2022}{Ouyang, L., Wu, J., Jiang, X. et al. (2022). Training language models to follow instructions with human feedback. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2203.02155. \nmdoi{10.48550/arXiv.2203.02155}}
+\nmref{pal2023}{Pal, A. (2023). Lux: explicit parameterization of deep neural networks in Julia. Software, Zenodo. \nmdoi{10.5281/zenodo.7808903}}
+\nmref{pascanu2013}{Pascanu, R., Mikolov, T. and Bengio, Y. (2013). On the difficulty of training recurrent neural networks. \emph{Proceedings of the 30th International Conference on Machine Learning (ICML 2013)}, PMLR 28(3), 1310--1318. arXiv:1211.5063. \nmdoi{10.48550/arXiv.1211.5063}}
+\nmref{polyak1964}{Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. \emph{USSR Computational Mathematics and Mathematical Physics}, 4(5), 1--17. \nmdoi{10.1016/0041-5553(64)90137-5}}
+\nmref{pope2023}{Pope, R., Douglas, S., Chowdhery, A. et al. (2023). Efficiently scaling transformer inference. \emph{Proceedings of Machine Learning and Systems 5 (MLSys 2023)}. arXiv:2211.05102. \nmdoi{10.48550/arXiv.2211.05102}}
+\nmref{radford2018}{Radford, A., Narasimhan, K., Salimans, T. and Sutskever, I. (2018). Improving language understanding by generative pre-training. OpenAI. \url{https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf}}
+\nmref{radford2019}{Radford, A., Wu, J., Child, R., Luan, D., Amodei, D. and Sutskever, I. (2019). Language models are unsupervised multitask learners. OpenAI. \url{https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}}
+\nmref{raina2009}{Raina, R., Madhavan, A. and Ng, A. Y. (2009). Large-scale deep unsupervised learning using graphics processors. \emph{Proceedings of the 26th Annual International Conference on Machine Learning (ICML 2009)}, 873--880. \nmdoi{10.1145/1553374.1553486}}
+\nmref{reddi2020}{Reddi, V. J., Cheng, C., Kanter, D. et al. (2020). MLPerf inference benchmark. \emph{2020 ACM/IEEE 47th Annual International Symposium on Computer Architecture (ISCA)}, 446--459. \nmdoi{10.1109/ISCA45697.2020.00045}}
+\nmref{reddi2026}{Reddi, V. J. (2026). \emph{Introduction to Machine Learning Systems}, version 0.8.3. MIT Press. \url{https://mlsysbook.ai}}
+\nmref{robbins1951}{Robbins, H. and Monro, S. (1951). A stochastic approximation method. \emph{The Annals of Mathematical Statistics}, 22(3), 400--407. \nmdoi{10.1214/aoms/1177729586}}
+\nmref{rosenblatt1958}{Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. \emph{Psychological Review}, 65(6), 386--408. \nmdoi{10.1037/h0042519}}
+\nmref{rumelhart1986}{Rumelhart, D. E., Hinton, G. E. and Williams, R. J. (1986). Learning representations by back-propagating errors. \emph{Nature}, 323, 533--536. \nmdoi{10.1038/323533a0}}
+\nmref{schmidhuber2015}{Schmidhuber, J. (2015). Deep learning in neural networks: an overview. \emph{Neural Networks}, 61, 85--117. \nmdoi{10.1016/j.neunet.2014.09.003}}
+\nmref{sennrich2016}{Sennrich, R., Haddow, B. and Birch, A. (2016). Neural machine translation of rare words with subword units. \emph{Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics}, 1715--1725. \nmdoi{10.18653/v1/P16-1162}}
+\nmref{shannon1948}{Shannon, C. E. (1948). A mathematical theory of communication. \emph{The Bell System Technical Journal}, 27(3), 379--423. \nmdoi{10.1002/j.1538-7305.1948.tb01338.x}}
+\nmref{shazeer2019}{Shazeer, N. (2019). Fast transformer decoding: one write-head is all you need. arXiv:1911.02150. \nmdoi{10.48550/arXiv.1911.02150}}
+\nmref{silver2016}{Silver, D., Huang, A., Maddison, C. J. et al. (2016). Mastering the game of Go with deep neural networks and tree search. \emph{Nature}, 529, 484--489. \nmdoi{10.1038/nature16961}}
+\nmref{srivastava2014}{Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I. and Salakhutdinov, R. (2014). Dropout: a simple way to prevent neural networks from overfitting. \emph{Journal of Machine Learning Research}, 15(56), 1929--1958. \url{https://jmlr.org/papers/v15/srivastava14a.html}}
+\nmref{student1908}{Student (1908). The probable error of a mean. \emph{Biometrika}, 6(1), 1--25. \nmdoi{10.1093/biomet/6.1.1}}
+\nmref{tesauro1995}{Tesauro, G. (1995). Temporal difference learning and TD-Gammon. \emph{Communications of the ACM}, 38(3), 58--68. \nmdoi{10.1145/203330.203343}}
+\nmref{vanhoucke2011}{Vanhoucke, V., Senior, A. and Mao, M. Z. (2011). Improving the speed of neural networks on CPUs. \emph{Deep Learning and Unsupervised Feature Learning Workshop, NIPS 2011}.}
+\nmref{vaswani2017}{Vaswani, A., Shazeer, N., Parmar, N. et al. (2017). Attention is all you need. \emph{Advances in Neural Information Processing Systems 30 (NIPS 2017)}. arXiv:1706.03762. \nmdoi{10.48550/arXiv.1706.03762}}
+\nmref{wei2022}{Wei, J., Wang, X., Schuurmans, D. et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2201.11903. \nmdoi{10.48550/arXiv.2201.11903}}
+\nmref{wengert1964}{Wengert, R. E. (1964). A simple automatic derivative evaluation program. \emph{Communications of the ACM}, 7(8), 463--464. \nmdoi{10.1145/355586.364791}}
+\nmref{werbos1974}{Werbos, P. J. (1974). \emph{Beyond Regression: New Tools for Prediction and Analysis in the Behavioral Sciences}. PhD thesis, Harvard University.}
+\nmref{werbos1982}{Werbos, P. J. (1982). Applications of advances in nonlinear sensitivity analysis. In R. F. Drenick and F. Kozin (eds.), \emph{System Modeling and Optimization}, Lecture Notes in Control and Information Sciences 38, 762--770. Springer. \nmdoi{10.1007/BFb0006203}}
+\nmref{widrow1960}{Widrow, B. and Hoff, M. E. (1960). Adaptive switching circuits. \emph{1960 IRE WESCON Convention Record}, Part 4, 96--104.}
+\nmref{williams2009}{Williams, S., Waterman, A. and Patterson, D. (2009). Roofline: an insightful visual performance model for multicore architectures. \emph{Communications of the ACM}, 52(4), 65--76. \nmdoi{10.1145/1498765.1498785}}
+\nmref{xiong2020}{Xiong, R., Yang, Y., He, D. et al. (2020). On layer normalization in the transformer architecture. \emph{Proceedings of the 37th International Conference on Machine Learning (ICML 2020)}, PMLR 119, 10524--10533. arXiv:2002.04745. \nmdoi{10.48550/arXiv.2002.04745}}
+}
+
+\nmcredit
+\end{document}

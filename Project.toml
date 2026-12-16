@@ -1,6 +1,6 @@
 name = "Spinther"
 uuid = "a4d7becb-1b17-4abd-a044-82d441a30b46"
-version = "0.2.0"
+version = "0.2.1"
 authors = ["Antonio Saragga Seabra"]
 
 [deps]

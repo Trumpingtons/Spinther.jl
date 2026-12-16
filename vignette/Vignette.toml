@@ -1,0 +1,13 @@
+# The vignette of Spinther.jl, shown in Package Vignettes once the package is installed.
+article = ""
+author = "Antonio Saragga Seabra"
+citation = ""
+description = "A machine-learning framework built from nothing in Julia, as a course of twenty modules, a Julia port of TinyTorch: tensors, activations, layers, losses, a data loader, automatic differentiation, optimisers and training; convolutions, tokenisation, embeddings, attention and a small GPT; then profiling, quantisation, compression, acceleration, a key-value cache, benchmarking with confidence intervals and McNemar's test, and a capstone that ranks models by speed, size and accuracy; with a timeline that sets each module beside the work in which its idea first appeared, from Cauchy's gradient descent of 1847 to the key-value caches of 2023"
+license = "MIT"
+method = "A machine-learning framework built from nothing"
+package = "Spinther"
+repository = "https://github.com/Trumpingtons/Spinther.jl"
+source = "Spinther.tex"
+title = "Spinther: a machine-learning framework built from nothing in Julia"
+topic = "Machine Learning Systems"
+version = "0.2.1"
