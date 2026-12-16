@@ -29,5 +29,6 @@ include("quantisation.jl")
 include("compression.jl")
 include("acceleration.jl")
 include("memoisation.jl")
+include("benchmarking.jl")
 
 end
