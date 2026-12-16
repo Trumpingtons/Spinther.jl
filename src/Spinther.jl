@@ -28,5 +28,6 @@ include("profiling.jl")
 include("quantisation.jl")
 include("compression.jl")
 include("acceleration.jl")
+include("memoisation.jl")
 
 end
