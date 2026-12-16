@@ -25,5 +25,6 @@ include("embeddings.jl")
 include("attention.jl")
 include("transformers.jl")
 include("profiling.jl")
+include("quantisation.jl")
 
 end
