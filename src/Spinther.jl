@@ -26,5 +26,6 @@ include("attention.jl")
 include("transformers.jl")
 include("profiling.jl")
 include("quantisation.jl")
+include("compression.jl")
 
 end
