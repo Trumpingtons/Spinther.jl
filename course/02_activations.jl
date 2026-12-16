@@ -67,6 +67,23 @@ Module 01 (Tensor) → Module 02 (Activations) → Module 03 (Layers)
 ```
 =#
 
+# %% [markdown]
+#=
+## 📖 Read in the Textbook
+
+In *Introduction to Machine Learning Systems* (Reddi), version 0.8.3,
+[mlsysbook.ai](https://mlsysbook.ai/vol1/), by section and page of its PDF:
+
+- **5.3.2.2 Nonlinear activation functions** (p. 192): why a network needs them, then sigmoid, tanh, ReLU and
+  softmax, with sigmoid's saturation, the dying ReLU and what each costs to compute.
+
+In *Speech and Language Processing* (Jurafsky and Martin), draft of 2026-08-19,
+[web.stanford.edu/~jurafsky/slp3](https://web.stanford.edu/~jurafsky/slp3/):
+
+- **6.1 Units** (p. 152): sigmoid, tanh and ReLU, and why ReLU's derivative does not vanish for large inputs.
+- **4.7 Multinomial logistic regression** (p. 108): softmax, which turns scores into probabilities.
+=#
+
 # %%
 using Spinther: tensor, subtract, divide, matmul, max_along, sum_along
 

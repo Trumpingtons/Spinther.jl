@@ -74,6 +74,21 @@ Module 01 (Tensor) → every other module
 ```
 =#
 
+# %% [markdown]
+#=
+## 📖 Read in the Textbook
+
+In *Introduction to Machine Learning Systems* (Reddi), version 0.8.3,
+[mlsysbook.ai](https://mlsysbook.ai/vol1/), by section and page of its PDF:
+
+- **7.5.1 Tensors** (p. 333): what a tensor carries besides its numbers, its shape, data type and strides, and in
+  7.5.1.2 how its axes are laid out in memory. The book's frameworks store rows together; Julia stores columns
+  together, which is why the batch is the last dimension here.
+- **7.5.4.2 Basic numerical operations** (p. 340): the matrix product (GEMM), to which nearly all of a network's
+  arithmetic reduces.
+- **5.4.2.2 Matrix multiplication formulation** (p. 205): a layer's forward pass over a batch as one matrix product.
+=#
+
 # %% export
 export tensor, memory_footprint, numel, as_tensor, BYTES_PER_FLOAT32, MB_TO_BYTES
 export broadcast_shape, source_index, elementwise, add, subtract, multiply, divide

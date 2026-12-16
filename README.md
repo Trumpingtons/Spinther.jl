@@ -3,9 +3,8 @@
 *σπινθήρ*, a spark: the spark that lights [Lux](https://github.com/LuxDL/Lux.jl).
 
 Build a machine-learning framework from nothing, in Julia: tensors, automatic differentiation, layers, training,
-convolutions, attention and transformers, then profiling, quantisation and acceleration. Each module is a notebook in
-which you write the code yourself, with tests after each exercise; the package holds the same code, written, so that
-later modules can use it.
+convolutions, attention and transformers, then profiling, quantisation and acceleration. Each module is a notebook where
+you write the code yourself, tested after each exercise; the package holds the same code, written, for later modules.
 
 Spinther is a Julia port of [TinyTorch](https://mlsysbook.ai/tinytorch/), the companion of the textbook
 [Machine Learning Systems](https://mlsysbook.ai) by Vijay Janapa Reddi (Harvard University). It follows TinyTorch's
@@ -18,6 +17,7 @@ last dimension, as Julia's memory is laid out column by column.
 | 02 Activations | `notebooks/02_activations.ipynb` | Written |
 | 03 Layers | `notebooks/03_layers.ipynb` | Written |
 | 04 Losses | `notebooks/04_losses.ipynb` | Written |
+| 05 DataLoader | `notebooks/05_dataloader.ipynb` | Written |
 
 ```julia
 using Spinther
@@ -28,7 +28,7 @@ Y = add(matmul(W, X), tensor([0.1, 0.2]))   # a dense layer, written by you
 ```
 
 Each module is written in `course/`; `julia scripts/build_course.jl` writes its notebook, its code in `src/` and its
-tests in `test/modules/` from it.
+tests in `test/modules/`.
 
 The code is under the MIT licence. The text of the course is adapted from TinyTorch's and, as it is, licensed
 CC BY-NC-SA 4.0. Both licences, and TinyTorch's, are in `LICENSE`.

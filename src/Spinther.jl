@@ -15,5 +15,6 @@ include("tensor.jl")
 include("activations.jl")
 include("layers.jl")
 include("losses.jl")
+include("dataloader.jl")
 
 end

@@ -73,6 +73,29 @@ Module 01 (Tensor) → Module 02 (Activations) → Module 03 (Layers) → Module
 ```
 =#
 
+# %% [markdown]
+#=
+## 📖 Read in the Textbook
+
+In *Introduction to Machine Learning Systems* (Reddi), version 0.8.3,
+[mlsysbook.ai](https://mlsysbook.ai/vol1/), by section and page of its PDF:
+
+- **5.3.2.3 Layers and connections** and **5.3.3 Parameters** (p. 196): a layer's weight matrix and bias, and how
+  its parameters are counted.
+- **5.4.5.3 Initialization and numerical range** (p. 215): Xavier (Glorot) and He initialisation, which keep the
+  signal's scale from layer to layer.
+- **5.4.6.1 Overfitting, regularization, and convergence** (p. 225): dropout, and the mask it costs at each step.
+- **7.6.2 Mode-dependent behavior** and **7.6.3 Hierarchical composition and serialization** (p. 343): a layer
+  that acts differently in training and in inference, and models built from layers nested in containers.
+
+In *Speech and Language Processing* (Jurafsky and Martin), draft of 2026-08-19,
+[web.stanford.edu/~jurafsky/slp3](https://web.stanford.edu/~jurafsky/slp3/):
+
+- **6.3 Feedforward Neural Networks** (p. 157): layers as weight matrices and bias vectors, in the notation of a
+  whole network.
+- **6.6.5 More details on learning** (p. 175): dropout.
+=#
+
 # %%
 using Spinther: tensor, add, multiply, matmul, memory_footprint, BYTES_PER_FLOAT32, relu, sigmoid, softmax
 using Random

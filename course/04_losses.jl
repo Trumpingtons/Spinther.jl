@@ -73,6 +73,24 @@ Module 01 (Tensor) → Module 04 (Losses) → Module 06 (Autograd) → Module 08
 ```
 =#
 
+# %% [markdown]
+#=
+## 📖 Read in the Textbook
+
+In *Introduction to Machine Learning Systems* (Reddi), version 0.8.3,
+[mlsysbook.ai](https://mlsysbook.ai/vol1/), by section and page of its PDF:
+
+- **5.4.3 Loss functions** (p. 208): the loss as the mean over a batch, cross-entropy in 5.4.3.2 (p. 209), and in
+  5.4.3.3 (p. 210) how a naive cross-entropy fails in floating point, with the log-sum-exp shift and the clamp
+  that this module writes.
+
+In *Speech and Language Processing* (Jurafsky and Martin), draft of 2026-08-19,
+[web.stanford.edu/~jurafsky/slp3](https://web.stanford.edu/~jurafsky/slp3/):
+
+- **4.5 The cross-entropy loss function** (p. 101): binary cross-entropy, derived from the likelihood.
+- **4.8 Learning in Multinomial Logistic Regression** (p. 111): cross-entropy over many classes.
+=#
+
 # %%
 using Spinther: tensor, subtract, sum_along, mean_along, max_along, softmax, sigmoid, relu
 using Spinther: Linear, Sequential, setup, testmode
