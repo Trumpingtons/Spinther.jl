@@ -30,5 +30,6 @@ include("compression.jl")
 include("acceleration.jl")
 include("memoisation.jl")
 include("benchmarking.jl")
+include("capstone.jl")
 
 end
