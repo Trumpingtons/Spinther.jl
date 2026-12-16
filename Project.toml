@@ -1,0 +1,13 @@
+name = "Kindling"
+uuid = "32832a70-321d-4aa8-816c-8d7814498f1c"
+version = "0.1.0"
+authors = ["Antonio Saragga Seabra"]
+
+[compat]
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

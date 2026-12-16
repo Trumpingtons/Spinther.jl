@@ -1,0 +1,29 @@
+# Kindling.jl
+
+Build a machine-learning framework from nothing, in Julia: tensors, automatic differentiation, layers, training,
+convolutions, attention and transformers, then profiling, quantisation and acceleration. Each module is a notebook in
+which you write the code yourself, with tests after each exercise; the package holds the same code, written, so that
+later modules can use it.
+
+Kindling is a Julia port of [TinyTorch](https://mlsysbook.ai/tinytorch/), the companion of the textbook
+[Machine Learning Systems](https://mlsysbook.ai) by Vijay Janapa Reddi (Harvard University). It follows TinyTorch's
+modules, in Julia's own style: tensors are Julia arrays of `Float32`, operations are functions, and the batch is the
+last dimension, as Julia's memory is laid out column by column.
+
+| Module | Notebook | Status |
+|---|---|---|
+| 01 Tensor | `notebooks/01_tensor.ipynb` | Written |
+
+```julia
+using Kindling
+
+W = tensor([0.1 0.3 0.5; 0.2 0.4 0.6])
+X = tensor([1 4; 2 5; 3 6])                # two samples, as columns
+Y = add(matmul(W, X), tensor([0.1, 0.2]))   # a dense layer, written by you
+```
+
+Each module is written in `course/`; `julia scripts/build_course.jl` writes its notebook, its code in `src/` and its
+tests in `test/modules/` from it.
+
+The code is under the MIT licence. The text of the course is adapted from TinyTorch's and, as it is, licensed
+CC BY-NC-SA 4.0. Both licences, and TinyTorch's, are in `LICENSE`.
