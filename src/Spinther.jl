@@ -18,5 +18,6 @@ include("losses.jl")
 include("dataloader.jl")
 include("autograd.jl")
 include("optimisers.jl")
+include("training.jl")
 
 end

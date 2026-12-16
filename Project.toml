@@ -5,9 +5,11 @@ authors = ["Antonio Saragga Seabra"]
 
 [deps]
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
 
 [compat]
 Random = "1"
+Serialization = "1"
 julia = "1.10"
 
 [extras]
