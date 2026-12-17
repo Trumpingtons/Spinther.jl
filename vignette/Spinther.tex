@@ -670,7 +670,11 @@ difference McNemar's test leaves unresolved, and the first call, compiled, 24,84
 Still empty. Its module is AlphaZero's method at the size of a laptop (\nmcite{silver2018}{Silver et al., 2018}): a
 search of the tree of moves by Monte Carlo, guided by a small network that gives the value of a position and the
 probability of each move, and the network trained on the games the search plays against itself, first on a small game
-and then on chess, whose board, legal moves and records of games come from Chess.jl; and an alpha-beta search with an
+and then on chess. The games come from OpenSpiel.jl, the Julia interface to OpenSpiel, a library of dozens of games
+for research in reinforcement learning, from tic-tac-toe and Connect Four to backgammon, chess and Go, all behind one
+interface (\nmcite{lanctot2019}{Lanctot et al., 2019}), so that the same code learns each, as AlphaZero's one method
+learnt three games; the records of chess games and the opening books come from Chess.jl. Beside it is an alpha-beta
+search with an
 evaluation written by hand, as Deep Blue's, to play against it with the same resources, one thread each and the same
 time for each move. The matches are also to measure what stored games are worth to each method. Chess.jl builds an
 opening book from records of games in PGN, each move of a position with its wins, draws and losses, the ratings of the
@@ -767,6 +771,7 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \nmref{knuth1975}{Knuth, D. E. and Moore, R. W. (1975). An analysis of alpha-beta pruning. \emph{Artificial Intelligence}, 6(4), 293--326. \nmdoi{10.1016/0004-3702(75)90019-3}}
 \nmref{krizhevsky2012}{Krizhevsky, A., Sutskever, I. and Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. \emph{Advances in Neural Information Processing Systems 25 (NIPS 2012)}, 1097--1105; reprinted in \emph{Communications of the ACM}, 60(6), 84--90 (2017). \nmdoi{10.1145/3065386}}
 \nmref{kwon2023}{Kwon, W., Li, Z., Zhuang, S. et al. (2023). Efficient memory management for large language model serving with PagedAttention. \emph{Proceedings of the 29th Symposium on Operating Systems Principles (SOSP '23)}, 611--626. \nmdoi{10.1145/3600006.3613165}}
+\nmref{lanctot2019}{Lanctot, M., Lockhart, E., Lespiau, J.-B. et al. (2019). OpenSpiel: a framework for reinforcement learning in games. arXiv:1908.09453. \nmdoi{10.48550/arXiv.1908.09453}}
 \nmref{lawson1979}{Lawson, C. L., Hanson, R. J., Kincaid, D. R. and Krogh, F. T. (1979). Basic linear algebra subprograms for Fortran usage. \emph{ACM Transactions on Mathematical Software}, 5(3), 308--323. \nmdoi{10.1145/355841.355847}}
 \nmref{lecun1989}{LeCun, Y., Boser, B., Denker, J. S., Henderson, D., Howard, R. E., Hubbard, W. and Jackel, L. D. (1989). Backpropagation applied to handwritten zip code recognition. \emph{Neural Computation}, 1(4), 541--551. \nmdoi{10.1162/neco.1989.1.4.541}}
 \nmref{lecun1990}{LeCun, Y., Denker, J. S. and Solla, S. A. (1990). Optimal brain damage. \emph{Advances in Neural Information Processing Systems 2}, 598--605.}
