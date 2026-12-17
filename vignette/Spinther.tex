@@ -421,6 +421,12 @@ Each module of the course is a notebook, \fn{notebooks/01\_tensor.ipynb} to \fn{
 the learner writes part of the framework, one function at a time, each followed by its test, then measures what was
 built. The figures below are those of Section~4, measured on an Apple M4 with Julia 1.13.4.
 
+Each notebook ends with the size of its code in both versions: Spinther's, in Julia, from its source in
+\fn{course/}, and TinyTorch's, in Python, from its source \fn{tinytorch/src/NN\_name/NN\_name.py} in the repository
+\fn{harvard-edge/cs249r\_book}, at the commit 6732a21 of 16 December 2026. Both count every code cell, with the
+solutions the learner writes; a line of code is a line of a code cell that is neither blank nor a comment alone, so that
+docstrings count. In all, Julia has 399 cells and 10,767 lines, Python 495 cells and 19,887 lines.
+
 \subsection{Notebook 01: Tensor}
 The foundation, on which every later module computes: tensors with element-wise arithmetic and broadcasting
 (\fn{add}, \fn{subtract}, \fn{multiply}, \fn{divide}), matrix multiplication with its checks of shape, reshaping and
@@ -430,6 +436,8 @@ with nothing imported.
 Its systems analysis reads a $4000 \times 4000$ matrix along its columns and along its rows, and shows what the layout
 of an array in memory does to the time a computation takes.
 
+\emph{Code}: in Julia, 19 cells and 674 lines; in Python, TinyTorch's, 17 cells and 883 lines.
+
 \subsection{Notebook 02: Activations}
 The five functions that make a network more than a matrix product: \fn{sigmoid}, \fn{relu}, \fn{tanh\_activation},
 \fn{gelu} and \fn{softmax}, each written to be safe from overflow in \fn{Float32}. The layers of Notebook~03 apply one
@@ -437,6 +445,8 @@ after each matrix product.
 
 The analysis measures the cost of each on a million values, and shows \fn{sigmoid(-100)} kept at
 $3.7\times10^{-44}$, neither 0 nor NaN.
+
+\emph{Code}: in Julia, 16 cells and 216 lines; in Python, TinyTorch's, 17 cells and 467 lines.
 
 \subsection{Notebook 03: Layers}
 The layers networks are made of: \fn{Linear}, with its weights and bias, \fn{Dropout}, and \fn{Sequential}, which chains
@@ -446,6 +456,8 @@ their state are kept apart from them, as Lux keeps them.
 The analysis measures the memory of the parameters, the learner's \fn{matmul} against BLAS, and the signal through
 eight layers with LeCun's and with He's initialisation.
 
+\emph{Code}: in Julia, 19 cells and 545 lines; in Python, TinyTorch's, 16 cells and 667 lines.
+
 \subsection{Notebook 04: Losses}
 The functions that measure how wrong a network's predictions are, the one number every step of training makes
 smaller: \fn{log\_softmax}, the mean squared error, the cross-entropy and the binary cross-entropy. Notebook~06
@@ -454,12 +466,16 @@ computes their gradients, and Notebook~07's optimisers follow them.
 The analysis shows \fn{log(softmax)} giving $-\infty$ where \fn{log\_softmax} gives the exact value, and measures the
 memory cross-entropy takes against a fused loop that takes none.
 
+\emph{Code}: in Julia, 16 cells and 297 lines; in Python, TinyTorch's, 17 cells and 518 lines.
+
 \subsection{Notebook 05: DataLoader}
 What feeds a network during training: the \fn{Dataset} interface, \fn{TensorDataset} for data in memory, a
 \fn{DataLoader} that gathers samples into shuffled batches with \fn{collate}, and the augmentations
 \fn{RandomHorizontalFlip} and \fn{RandomCrop}. Notebook~08's loop takes its batches from it, epoch after epoch.
 
 The analysis finds that the cost of shuffling is in the scattered reads of memory, not in \fn{randperm}.
+
+\emph{Code}: in Julia, 22 cells and 612 lines; in Python, TinyTorch's, 21 cells and 935 lines.
 
 \subsection{Notebook 06: Autograd}
 The engine that makes networks learn: automatic differentiation in reverse mode, the gradient of a loss with respect to
@@ -470,6 +486,8 @@ walks the record of the computation back from the loss, is given.
 The analysis measures the memory and the time of the record: the walk back costs 1.4 to 1.5 times the forward pass,
 half of it the gradient of the data, computed and not used.
 
+\emph{Code}: in Julia, 30 cells and 1,044 lines; in Python, TinyTorch's, 40 cells and 1,603 lines.
+
 \subsection{Notebook 07: Optimisers}
 The rules that turn the gradients of Notebook~06 into better weights: SGD with momentum and weight decay, Adam and
 AdamW, each with the state it keeps for every weight, and \fn{init}, \fn{apply!} and \fn{update!}, which apply a rule
@@ -477,6 +495,8 @@ to every array of a network.
 
 The analysis measures the memory of each, 8, 12 and 16 bytes per parameter, and finds that Julia's checked \fn{sqrt}
 keeps Adam's loop from the vector instructions.
+
+\emph{Code}: in Julia, 22 cells and 542 lines; in Python, TinyTorch's, 24 cells and 847 lines.
 
 \subsection{Notebook 08: Training}
 The training loop that runs data loaders, gradients and optimisers, epoch after epoch: a cosine learning-rate
@@ -486,6 +506,8 @@ trained with this loop.
 
 The analysis measures the memory and the time of accumulation, and resumes a checkpoint bit for bit.
 
+\emph{Code}: in Julia, 23 cells and 575 lines; in Python, TinyTorch's, 25 cells and 1,003 lines.
+
 \subsection{Notebook 09: Convolutions}
 The operations that let a network see images: \fn{conv2d}, which slides small learned filters across an image, max and
 average pooling, which summarise its windows, written as loops, and the layers \fn{Conv2d} and \fn{BatchNorm2d}, which
@@ -493,6 +515,8 @@ keeps the values of a deep network in range, composed into \fn{simple\_cnn}.
 
 The analysis sets a CNN of 1,298 parameters, which finds bars, against a dense network of 4,706, which guesses, and
 finds im2col 28 times faster than the loops, for 7.91 times the input's memory.
+
+\emph{Code}: in Julia, 31 cells and 1,093 lines; in Python, TinyTorch's, 27 cells and 1,490 lines.
 
 \subsection{Notebook 10: Tokenisation}
 The bridge from text to numbers: \fn{CharTokeniser}, a token for each character, and byte-pair encoding, which learns
@@ -503,6 +527,8 @@ The analysis measures the costs of a vocabulary: BPE of 4,000 tokens gives 3.69 
 less attention than characters, for a table 29 times as large; encoding by ranks is 91 times faster than the replay of
 the merges.
 
+\emph{Code}: in Julia, 20 cells and 629 lines; in Python, TinyTorch's, 20 cells and 881 lines.
+
 \subsection{Notebook 11: Embeddings}
 A vector for each token a network can compute with, and a vector for each position, so that the order of the tokens
 is not lost: \fn{embedding\_lookup} and its scatter-add rule, the \fn{Embedding} layer, learned and sinusoidal
@@ -510,6 +536,8 @@ positions, \fn{EmbeddingLayer}, which adds them, and \fn{pad\_sequences}, which 
 
 The analysis finds a lookup 11 to 262 times faster than the one-hot product, and a dense walk back that writes a table
 of GPT-2's size, 154.4 MB, for a batch that uses 1.88\% of it.
+
+\emph{Code}: in Julia, 21 cells and 545 lines; in Python, TinyTorch's, 25 cells and 872 lines.
 
 \subsection{Notebook 12: Attention}
 The operation transformers are built on, in which each token of a sequence looks at the others, weighs them and takes
@@ -520,6 +548,8 @@ side by side.
 The analysis shows why the scores are divided by $\sqrt{d}$, and measures the time and memory of attention as the
 sequence grows: a forward pass allocates five to seven times the memory of its attention weights.
 
+\emph{Code}: in Julia, 23 cells and 461 lines; in Python, TinyTorch's, 20 cells and 568 lines.
+
 \subsection{Notebook 13: Transformers}
 Attention, a feed-forward network, layer normalisation and residual connections put together: \fn{layernorm} and
 \fn{LayerNorm}, the \fn{MLP}, the pre-norm \fn{TransformerBlock}, a language model \fn{GPT}, its loss
@@ -527,6 +557,8 @@ Attention, a feed-forward network, layer normalisation and residual connections 
 
 The analysis finds where the parameters are at GPT-2's sizes, measures the gradient the residual stream carries
 through 16 blocks against blocks without it, and times generation without a cache.
+
+\emph{Code}: in Julia, 20 cells and 517 lines; in Python, TinyTorch's, 19 cells and 669 lines.
 
 \subsection{Notebook 14: Profiling}
 The first of the notebooks that measure the framework and change it on the evidence. The learner builds the
@@ -536,6 +568,8 @@ instruments: \fn{count\_flops} for each kind of layer, \fn{arithmetic\_intensity
 The analysis draws the roofline of the learner's machine, places a \fn{Linear} layer on it at batches from 1 to 512, and
 times a GPT part by part beside its share of the operations.
 
+\emph{Code}: in Julia, 21 cells and 420 lines; in Python, TinyTorch's, 35 cells and 1,429 lines.
+
 \subsection{Notebook 15: Quantisation}
 Each weight stored in one byte where it took four: scale and zero point, a \fn{QuantisedArray} of \fn{Int8} codes, with
 one range for a tensor or one for each row, \fn{integer\_matmul} accumulated in \fn{Int32}, the layer
@@ -543,6 +577,8 @@ one range for a tensor or one for each row, \fn{integer\_matmul} accumulated in 
 
 The analysis measures error against bits, outliers and a range for each row, and a classifier's accuracy, bytes and
 time down to 4 bits: 3.5 times fewer bytes, and no time saved.
+
+\emph{Code}: in Julia, 19 cells and 458 lines; in Python, TinyTorch's, 25 cells and 962 lines.
 
 \subsection{Notebook 16: Compression}
 Fewer weights: magnitude and structured pruning, with masks kept through fine-tuning, a matrix replaced by two thin ones
@@ -552,6 +588,8 @@ large one.
 The analysis shows pruning's time unchanged in dense storage, finds the rank that keeps the accuracy, and sets a student
 taught by labels against one taught by a teacher at three temperatures.
 
+\emph{Code}: in Julia, 18 cells and 471 lines; in Python, TinyTorch's, 21 cells and 786 lines.
+
 \subsection{Notebook 17: Acceleration}
 The gap Notebook~14 found between the framework's products and the machine's peak, closed: the loop in memory order,
 \fn{tiled\_matmul}, whose blocks stay in cache, \fn{blas\_matmul}, \fn{fused\_gelu}, whose arrays are never written in
@@ -559,6 +597,8 @@ between, \fn{im2col\_conv2d}, and \fn{accelerate}, which runs a network's layers
 
 The analysis times each product from Notebook~01's loop to BLAS, on one thread and on all, and finds the classifier of
 Notebooks 15 and 16, accelerated, 37.3 times faster.
+
+\emph{Code}: in Julia, 17 cells and 474 lines; in Python, TinyTorch's, 26 cells and 1,222 lines.
 
 \subsection{Notebook 18: Memoisation}
 Work removed rather than made faster: the keys and values of the tokens already seen do not change, so a \fn{KVCache}
@@ -568,6 +608,8 @@ tokens of Notebook~13's \fn{generate}.
 The analysis measures the cache's memory for GPT-2 small, Llama 2 7B and Llama 3 8B, a step's time as the context
 grows, and a prefill pass against decoding steps.
 
+\emph{Code}: in Julia, 14 cells and 345 lines; in Python, TinyTorch's, 19 cells and 939 lines.
+
 \subsection{Notebook 19: Benchmarking}
 Whether a difference between two measurements is the optimisation or the noise: confidence intervals,
 \fn{benchmark}, \fn{compare\_timings} in random pairs, McNemar's test for two classifiers on the same cases, and
@@ -576,6 +618,8 @@ Whether a difference between two measurements is the optimisation or the noise: 
 The analysis finds a model pruned and accelerated 64.86 times faster, a timing's maximum 18.4 times its median, and a
 program set against itself unresolved in 20 comparisons of 20.
 
+\emph{Code}: in Julia, 14 cells and 408 lines; in Python, TinyTorch's, 61 cells and 2,269 lines.
+
 \subsection{Notebook 20: Capstone}
 The other half of the work, after the framework: reports that say what was measured, on what, how sure, and against
 what. The learner writes \fn{benchmark\_model}, the five events of the capstone and their \fn{standings}, and a
@@ -583,6 +627,8 @@ what. The learner writes \fn{benchmark\_model}, the five events of the capstone 
 
 The analysis finds the winner answering in 1.0~\textmu s against 17.6, 9.02 times smaller and 1.0 point less accurate, a
 difference McNemar's test leaves unresolved, and the first call, compiled, 24,849 times the second.
+
+\emph{Code}: in Julia, 14 cells and 441 lines; in Python, TinyTorch's, 20 cells and 877 lines.
 
 \section{Topics and Notebooks}\label{sec:topics}
 The pages of this vignette, the sections on each, and the notebooks each section covers, by number.
@@ -607,9 +653,9 @@ The pages of this vignette, the sections on each, and the notebooks each section
 8 & 13 Attention, 2014 to 2020 & 12, 13 \\
 9 & 14 Making models run & 14--20 \\
 9 & 15 Beyond the course & --- \\
-10--12 & A The twenty notebooks & 01--20 \\
-12 & B Topics and Notebooks & 01--20 \\
-13--15 & References & --- \\
+10--13 & A The twenty notebooks & 01--20 \\
+13 & B Topics and Notebooks & 01--20 \\
+14--16 & References & --- \\
 \end{longtable}}
 
 \backmatter
