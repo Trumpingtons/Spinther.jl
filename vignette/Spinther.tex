@@ -231,9 +231,11 @@ contributions, with their sources, and leave the dispute to them.
 \yr{1943} & A neuron as a threshold unit computing logical functions (\nmcite{mcculloch1943}{McCulloch and Pitts, 1943}) & \md{02} Activations \\
 \yr{1947} & A test for two classifiers on the same cases (\nmcite{mcnemar1947}{McNemar, 1947}) & \md{19} Benchmarking \\
 \yr{1948} & Information and its measure; English approximated by letters and pairs of letters (\nmcite{shannon1948}{Shannon, 1948}); the signal-to-noise ratio of quantisation (\nmcite{oliver1948}{Oliver, Pierce and Shannon, 1948}) & \md{04} Losses, \md{10} Tokenisation, \md{15} Quantisation \\
+\yr{1950} & A program for chess: a search of the tree of moves to a fixed depth, its positions scored by a function written by hand (\nmcite{shannon1950}{Shannon, 1950}) & \md{21} AlphaZero \\
 \yr{1951} & Stochastic approximation: steps on noisy estimates of a gradient (\nmcite{robbins1951}{Robbins and Monro, 1951}) & \md{05} DataLoader, \md{07} Optimisers \\
 \yr{1956} & The Dartmouth summer project on artificial intelligence (\nmcite{mccarthy2006}{McCarthy et al., 2006}) & \\
 \yr{1958} & The perceptron, whose weights are learnt from examples (\nmcite{rosenblatt1958}{Rosenblatt, 1958}); the logistic model of a binary outcome (\nmcite{cox1958}{Cox, 1958}) & \md{03} Layers, \md{04} Losses \\
+\yr{1959} & A program for checkers that learns the weights of its scoring function from its own games (\nmcite{samuel1959}{Samuel, 1959}) & \md{21} AlphaZero \\
 \yr{1960} & ADALINE and the least-mean-squares rule (\nmcite{widrow1960}{Widrow and Hoff, 1960}) & \md{04} Losses \\
 \yr{1961} & $L = \lambda W$: the items in a system, their rate and their time in it (\nmcite{little1961}{Little, 1961}) & \md{20} Capstone \\
 \yr{1962} & Receptive fields in the visual cortex (\nmcite{hubel1962}{Hubel and Wiesel, 1962}); a language of arrays (\nmcite{iverson1962}{Iverson, 1962}) & \md{09} Convolutions, \md{01} Tensor \\
@@ -243,12 +245,15 @@ contributions, with their sources, and leave the dispute to them.
 \yr{1969} & \emph{Perceptrons}: what a single layer cannot compute (\nmcite{minsky1969}{Minsky and Papert, 1969}) & \md{03} Layers \\
 \yr{1970} & The reverse mode of automatic differentiation (\nmcite{linnainmaa1970}{Linnainmaa, 1970}) & \md{06} Autograd \\
 \yr{1974} & Reverse-mode derivatives proposed for training models (\nmcite{werbos1974}{Werbos, 1974}) & \md{06} Autograd \\
+\yr{1975} & Alpha-beta pruning analysed (\nmcite{knuth1975}{Knuth and Moore, 1975}) & \md{21} AlphaZero \\
 \yr{1979} & The Basic Linear Algebra Subprograms, BLAS (\nmcite{lawson1979}{Lawson et al., 1979}) & \md{17} Acceleration \\
 \yr{1980} & The neocognitron: layers of local features and pooling (\nmcite{fukushima1980}{Fukushima, 1980}) & \md{09} Convolutions \\
 \yr{1986} & Back-propagation learns internal representations (\nmcite{rumelhart1986}{Rumelhart, Hinton and Williams, 1986}) & \md{06} Autograd, \md{08} Training \\
 \yr{1989} & A convolutional network trained by back-propagation on handwritten zip codes (\nmcite{lecun1989}{LeCun et al., 1989}) & \md{09} Convolutions \\
 \yr{1990} & Softmax, named and given a probabilistic reading (\nmcite{bridle1990}{Bridle, 1990}); optimal brain damage, pruning by the effect on the loss (\nmcite{lecun1990}{LeCun, Denker and Solla, 1990}); Level 3 BLAS, products of matrices (\nmcite{dongarra1990}{Dongarra et al., 1990}) & \md{02} Activations, \md{16} Compression, \md{17} Acceleration \\
 \yr{1994} & Byte-pair encoding, for compression (\nmcite{gage1994}{Gage, 1994}) & \md{10} Tokenisation \\
+\yr{1995} & TD-Gammon, a network for backgammon trained by temporal differences on games against itself (\nmcite{tesauro1995}{Tesauro, 1995}) & \md{21} AlphaZero \\
+\yr{1997} & Deep Blue beats Garry Kasparov in a six-game match (\nmcite{campbell2002}{Campbell, Hoane and Hsu, 2002}) & \md{21} AlphaZero \\
 \yr{1998} & LeNet-5 and the recognition of documents (\nmcite{lecun1998}{LeCun et al., 1998}); LeCun's initialisation (\nmcite{lecun1998b}{LeCun et al., 1998b}); tests for comparing learners (\nmcite{dietterich1998}{Dietterich, 1998}) & \md{09} Convolutions, \md{03} Layers, \md{19} Benchmarking \\
 \yr{2003} & A neural language model with learned word vectors (\nmcite{bengio2003}{Bengio et al., 2003}) & \md{11} Embeddings \\
 \yr{2006} & Convolutions as one matrix product, by unfolding (\nmcite{chellapilla2006}{Chellapilla, Puri and Simard, 2006}); model compression, a small model taught by a large one (\nmcite{bucilua2006}{Buciluă, Caruana and Niculescu-Mizil, 2006}) & \md{17} Acceleration, \md{16} Compression \\
@@ -259,7 +264,7 @@ contributions, with their sources, and leave the dispute to them.
 \yr{2013} & Word vectors at scale, word2vec (\nmcite{mikolov2013}{Mikolov et al., 2013}); clipping the norm of the gradient (\nmcite{pascanu2013}{Pascanu, Mikolov and Bengio, 2013}) & \md{11} Embeddings, \md{08} Training \\
 \yr{2014} & Dropout (\nmcite{srivastava2014}{Srivastava et al., 2014}); attention, for translation (\nmcite{bahdanau2015}{Bahdanau, Cho and Bengio, 2015}) & \md{03} Layers, \md{12} Attention \\
 \yr{2015} & Adam (\nmcite{kingma2015}{Kingma and Ba, 2015}); batch normalisation (\nmcite{ioffe2015}{Ioffe and Szegedy, 2015}); He's initialisation (\nmcite{he2015}{He et al., 2015}); pruning and retraining (\nmcite{han2015}{Han et al., 2015}); distillation (\nmcite{hinton2015}{Hinton, Vinyals and Dean, 2015}) & \md{07} Optimisers, \md{09} Convolutions, \md{03} Layers, \md{16} Compression \\
-\yr{2016} & Residual networks (\nmcite{he2016}{He et al., 2016}); layer normalisation (\nmcite{ba2016}{Ba, Kiros and Hinton, 2016}); GELU (\nmcite{hendrycks2016}{Hendrycks and Gimpel, 2016}); subword units by byte-pair encoding (\nmcite{sennrich2016}{Sennrich, Haddow and Birch, 2016}); benchmarking in noisy environments, in Julia (\nmcite{chen2016}{Chen and Revels, 2016}) & \md{13} Transformers, \md{02} Activations, \md{10} Tokenisation, \md{19} Benchmarking \\
+\yr{2016} & Residual networks (\nmcite{he2016}{He et al., 2016}); layer normalisation (\nmcite{ba2016}{Ba, Kiros and Hinton, 2016}); GELU (\nmcite{hendrycks2016}{Hendrycks and Gimpel, 2016}); subword units by byte-pair encoding (\nmcite{sennrich2016}{Sennrich, Haddow and Birch, 2016}); benchmarking in noisy environments, in Julia (\nmcite{chen2016}{Chen and Revels, 2016}); AlphaGo, a search of the tree guided by convolutional networks (\nmcite{silver2016}{Silver et al., 2016}) & \md{13} Transformers, \md{02} Activations, \md{10} Tokenisation, \md{19} Benchmarking, \md{21} AlphaZero \\
 \yr{2017} & The transformer: scaled dot-product attention, multiple heads, sinusoidal positions (\nmcite{vaswani2017}{Vaswani et al., 2017}); a cosine schedule with restarts (\nmcite{loshchilov2017}{Loshchilov and Hutter, 2017}) & \md{12} Attention, \md{13} Transformers, \md{11} Embeddings, \md{08} Training \\
 \yr{2018} & Generative pre-training, GPT (\nmcite{radford2018}{Radford et al., 2018}); quantisation for integer-only inference (\nmcite{jacob2018}{Jacob et al., 2018}); AlphaZero, which learnt chess, shogi and Go from games against itself (\nmcite{silver2018}{Silver et al., 2018}) & \md{13} Transformers, \md{15} Quantisation, \md{21} AlphaZero \\
 \yr{2019} & GPT-2 and its byte-level BPE (\nmcite{radford2019}{Radford et al., 2019}); AdamW (\nmcite{loshchilov2019}{Loshchilov and Hutter, 2019}); multi-query attention for faster decoding (\nmcite{shazeer2019}{Shazeer, 2019}) & \md{13} Transformers, \md{10} Tokenisation, \md{07} Optimisers, \md{18} Memoisation \\
@@ -345,6 +350,33 @@ matrix product by unfolding the image (\nmcite{chellapilla2006}{Chellapilla, Pur
 \fn{im2col\_conv2d}, and batch normalisation (\nmcite{ioffe2015}{Ioffe and Szegedy, 2015}) is Module 09's
 \fn{BatchNorm2d}.
 
+\section{Games, 1950 to 2018}\label{sec:games}
+\nmcite{shannon1950}{Shannon (1950)} set out how a computer could play chess: it looks ahead through the tree of moves
+to a fixed depth, scores the positions it reaches by a function written by hand, of the material, the pawns and the
+mobility, and plays the move whose score is best when each side is taken to play its best. The program of
+\nmcite{samuel1959}{Samuel (1959)}, which played checkers, learnt that function: it adjusted the weights of its scoring
+polynomial from the games it played, many against a version of itself, in a paper with machine learning in its title.
+Alpha-beta pruning leaves out the moves that cannot change the result of such a search, and
+\nmcite{knuth1975}{Knuth and Moore (1975)} analysed how much of the tree it saves.
+
+Deep Blue, which beat Garry Kasparov in a six-game match in 1997, searched by alpha-beta on chess chips of its own
+design, many of them in parallel, with a complex evaluation function and a database of grandmasters' games
+(\nmcite{campbell2002}{Campbell, Hoane and Hsu, 2002}). Besides its opening book, a table of moves to play in known
+positions, it had an extended book drawn from that database, whose statistics gave bonuses to moves within the search
+rather than choosing them: stored games retrieved to inform a search, not to replace it. TD-Gammon learnt its evaluation instead: a network trained by
+temporal differences on games against itself (\nmcite{tesauro1995}{Tesauro, 1995}). AlphaGo
+(\nmcite{silver2016}{Silver et al., 2016}) brought the search and the learning together for Go: a search of the tree by
+Monte Carlo, guided by convolutional networks that give the probability of each move and the value of a position,
+trained on the games of experts and then on games against themselves. AlphaZero (\nmcite{silver2018}{Silver et al.,
+2018}) left out the experts: from random play, knowing nothing of each game but its rules, one network and the same
+search beat a world-champion program at chess, shogi and Go.
+
+Such a network is Module 03's layers on Module 09's convolutions; a softmax (Module 02) gives the probabilities of the
+moves, a cross-entropy and a squared error (Module 04) are its losses, and it is trained as Modules 06 to 08 train.
+Notebook 21, still empty, is to build both kinds of player at the size of a laptop, an alpha-beta search with an
+evaluation written by hand, as Deep Blue's, and a search guided by a network trained on its own games, as AlphaZero's,
+and to play them against each other with the same resources: one thread each and the same time for each move.
+
 \section{Words, 1948 to 2016}
 \nmcite{shannon1948}{Shannon (1948)} measured information and approximated English by sequences of letters, each drawn
 given the ones before: a model of language by characters, as Module 10's \fn{CharTokeniser} begins. Byte-pair encoding
@@ -403,10 +435,9 @@ them, each a possible module in which a reader would build the idea at a size a 
 \begin{itemize}
 \item \textbf{Recurrent networks and their memory}: the long short-term memory (\nmcite{hochreiter1997}{Hochreiter and
   Schmidhuber, 1997}), the answer to the vanishing gradient in time.
-\item \textbf{Learning from reward}: temporal differences in backgammon (\nmcite{tesauro1995}{Tesauro, 1995}), deep
-  Q-networks on Atari games (\nmcite{mnih2015}{Mnih et al., 2015}), AlphaGo (\nmcite{silver2016}{Silver et al.,
-  2016}) and AlphaZero, which learnt chess, shogi and Go from games against itself (\nmcite{silver2018}{Silver et al.,
-  2018}). Its notebook, \fn{notebooks/21\_alphazero.ipynb}, is still empty.
+\item \textbf{Learning from reward}: deep Q-networks, which learnt Atari games from the pixels of the screen and the
+  score (\nmcite{mnih2015}{Mnih et al., 2015}); the board games, from Shannon's chess to AlphaZero, are in
+  Section~\ref{sec:games}, and their notebook, \fn{notebooks/21\_alphazero.ipynb}, is still empty.
 \item \textbf{Scale}: the laws by which a model's loss falls with its parameters, data and computation
   (\nmcite{kaplan2020}{Kaplan et al., 2020}), and the balance of parameters and data for a budget
   (\nmcite{hoffmann2022}{Hoffmann et al., 2022}).
@@ -639,7 +670,14 @@ difference McNemar's test leaves unresolved, and the first call, compiled, 24,84
 Still empty. Its module is AlphaZero's method at the size of a laptop (\nmcite{silver2018}{Silver et al., 2018}): a
 search of the tree of moves by Monte Carlo, guided by a small network that gives the value of a position and the
 probability of each move, and the network trained on the games the search plays against itself, first on a small game
-and then on chess, whose board, legal moves and records of games come from Chess.jl.
+and then on chess, whose board, legal moves and records of games come from Chess.jl; and an alpha-beta search with an
+evaluation written by hand, as Deep Blue's, to play against it with the same resources, one thread each and the same
+time for each move. The matches are also to measure what stored games are worth to each method. Chess.jl builds an
+opening book from records of games in PGN, each move of a position with its wins, draws and losses, the ratings of the
+players and the years it was played, and finds a position's moves by its hash key. Each player is to meet the other
+without a book, with the book as a table that gives the move while the game is in it, and with the book's statistics
+weighing the moves within the search, as Deep Blue's extended book did: as bonuses in the alpha-beta search, and as the
+prior probabilities of the moves in the search guided by the network.
 
 \subsection{Notebook 22: Proof Search}
 Still empty. Its module is a search for proofs in propositional logic, guided by a small network trained on the proofs
@@ -666,13 +704,14 @@ The pages of this vignette, the sections on each, and the notebooks each section
 7--8 & 9 Learning by gradients, 1847 to 1986 & 05, 06, 07 \\
 8 & 10 The slow periods & 03, 13 \\
 8 & 11 Seeing, 1962 to 2015 & 02--09, 17 \\
-8 & 12 Words, 1948 to 2016 & 10, 11 \\
-8 & 13 Attention, 2014 to 2020 & 12, 13 \\
-9 & 14 Making models run & 14--20 \\
-9 & 15 Beyond the course & 21, 22 \\
-10--13 & A The notebooks & 01--22 \\
-13 & B Topics and Notebooks & 01--22 \\
-14--16 & References & --- \\
+8--9 & 12 Games, 1950 to 2018 & 02, 03, 04, 06--09, 21 \\
+9 & 13 Words, 1948 to 2016 & 10, 11 \\
+9 & 14 Attention, 2014 to 2020 & 12, 13 \\
+9 & 15 Making models run & 14--20 \\
+9--10 & 16 Beyond the course & 21, 22 \\
+11--14 & A The notebooks & 01--22 \\
+14 & B Topics and Notebooks & 01--22 \\
+15--17 & References & --- \\
 \end{longtable}}
 
 \backmatter
@@ -687,6 +726,7 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \nmref{bridle1990}{Bridle, J. S. (1990). Probabilistic interpretation of feedforward classification network outputs, with relationships to statistical pattern recognition. In F. Fogelman Soulié and J. Hérault (eds.), \emph{Neurocomputing}, NATO ASI Series F 68, 227--236. Springer. \href{https://doi.org/10.1007/978-3-642-76153-9_28}{\color{pblue}doi:10.1007/978-3-642-76153-9\_28}}
 \nmref{brown2020}{Brown, T. B., Mann, B., Ryder, N. et al. (2020). Language models are few-shot learners. \emph{Advances in Neural Information Processing Systems 33 (NeurIPS 2020)}. arXiv:2005.14165. \nmdoi{10.48550/arXiv.2005.14165}}
 \nmref{bucilua2006}{Buciluă, C., Caruana, R. and Niculescu-Mizil, A. (2006). Model compression. \emph{Proceedings of the 12th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 535--541. \nmdoi{10.1145/1150402.1150464}}
+\nmref{campbell2002}{Campbell, M., Hoane, A. J., Jr. and Hsu, F.-h. (2002). Deep Blue. \emph{Artificial Intelligence}, 134(1--2), 57--83. \nmdoi{10.1016/S0004-3702(01)00129-1}}
 \nmref{cauchy1847}{Cauchy, A. (1847). Méthode générale pour la résolution des systèmes d'équations simultanées. \emph{Comptes rendus hebdomadaires des séances de l'Académie des sciences}, 25, 536--538.}
 \nmref{chellapilla2006}{Chellapilla, K., Puri, S. and Simard, P. (2006). High performance convolutional neural networks for document processing. \emph{Tenth International Workshop on Frontiers in Handwriting Recognition}. \url{https://inria.hal.science/inria-00112631}}
 \nmref{chen2016}{Chen, J. and Revels, J. (2016). Robust benchmarking in noisy environments. arXiv:1608.04295. \nmdoi{10.48550/arXiv.1608.04295}}
@@ -724,6 +764,7 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \nmref{jurafsky2026}{Jurafsky, D. and Martin, J. H. (2026). \emph{Speech and Language Processing}, third edition, draft of 19 August 2026. \url{https://web.stanford.edu/~jurafsky/slp3/}}
 \nmref{kaplan2020}{Kaplan, J., McCandlish, S., Henighan, T. et al. (2020). Scaling laws for neural language models. arXiv:2001.08361. \nmdoi{10.48550/arXiv.2001.08361}}
 \nmref{kingma2015}{Kingma, D. P. and Ba, J. (2015). Adam: a method for stochastic optimization. \emph{International Conference on Learning Representations (ICLR 2015)}. arXiv:1412.6980. \nmdoi{10.48550/arXiv.1412.6980}}
+\nmref{knuth1975}{Knuth, D. E. and Moore, R. W. (1975). An analysis of alpha-beta pruning. \emph{Artificial Intelligence}, 6(4), 293--326. \nmdoi{10.1016/0004-3702(75)90019-3}}
 \nmref{krizhevsky2012}{Krizhevsky, A., Sutskever, I. and Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. \emph{Advances in Neural Information Processing Systems 25 (NIPS 2012)}, 1097--1105; reprinted in \emph{Communications of the ACM}, 60(6), 84--90 (2017). \nmdoi{10.1145/3065386}}
 \nmref{kwon2023}{Kwon, W., Li, Z., Zhuang, S. et al. (2023). Efficient memory management for large language model serving with PagedAttention. \emph{Proceedings of the 29th Symposium on Operating Systems Principles (SOSP '23)}, 611--626. \nmdoi{10.1145/3600006.3613165}}
 \nmref{lawson1979}{Lawson, C. L., Hanson, R. J., Kincaid, D. R. and Krogh, F. T. (1979). Basic linear algebra subprograms for Fortran usage. \emph{ACM Transactions on Mathematical Software}, 5(3), 308--323. \nmdoi{10.1145/355841.355847}}
@@ -764,9 +805,11 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \nmref{robbins1951}{Robbins, H. and Monro, S. (1951). A stochastic approximation method. \emph{The Annals of Mathematical Statistics}, 22(3), 400--407. \nmdoi{10.1214/aoms/1177729586}}
 \nmref{rosenblatt1958}{Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. \emph{Psychological Review}, 65(6), 386--408. \nmdoi{10.1037/h0042519}}
 \nmref{rumelhart1986}{Rumelhart, D. E., Hinton, G. E. and Williams, R. J. (1986). Learning representations by back-propagating errors. \emph{Nature}, 323, 533--536. \nmdoi{10.1038/323533a0}}
+\nmref{samuel1959}{Samuel, A. L. (1959). Some studies in machine learning using the game of checkers. \emph{IBM Journal of Research and Development}, 3(3), 210--229. \nmdoi{10.1147/rd.33.0210}}
 \nmref{schmidhuber2015}{Schmidhuber, J. (2015). Deep learning in neural networks: an overview. \emph{Neural Networks}, 61, 85--117. \nmdoi{10.1016/j.neunet.2014.09.003}}
 \nmref{sennrich2016}{Sennrich, R., Haddow, B. and Birch, A. (2016). Neural machine translation of rare words with subword units. \emph{Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics}, 1715--1725. \nmdoi{10.18653/v1/P16-1162}}
 \nmref{shannon1948}{Shannon, C. E. (1948). A mathematical theory of communication. \emph{The Bell System Technical Journal}, 27(3), 379--423. \nmdoi{10.1002/j.1538-7305.1948.tb01338.x}}
+\nmref{shannon1950}{Shannon, C. E. (1950). Programming a computer for playing chess. \emph{Philosophical Magazine}, 41(314), 256--275. \nmdoi{10.1080/14786445008521796}}
 \nmref{shazeer2019}{Shazeer, N. (2019). Fast transformer decoding: one write-head is all you need. arXiv:1911.02150. \nmdoi{10.48550/arXiv.1911.02150}}
 \nmref{silver2016}{Silver, D., Huang, A., Maddison, C. J. et al. (2016). Mastering the game of Go with deep neural networks and tree search. \emph{Nature}, 529, 484--489. \nmdoi{10.1038/nature16961}}
 \nmref{silver2018}{Silver, D., Hubert, T., Schrittwieser, J. et al. (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. \emph{Science}, 362(6419), 1140--1144. \nmdoi{10.1126/science.aar6404}}
