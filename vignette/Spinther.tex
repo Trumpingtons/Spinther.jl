@@ -33,7 +33,8 @@
   part of the framework, one function at a time, each followed by its test, then measures what was built.}
 \fact{Modules}{01 Tensor, 02 Activations, 03 Layers, 04 Losses, 05 DataLoader, 06 Autograd, 07 Optimisers, 08 Training,
   09 Convolutions, 10 Tokenisation, 11 Embeddings, 12 Attention, 13 Transformers, 14 Profiling, 15 Quantisation,
-  16 Compression, 17 Acceleration, 18 Memoisation, 19 Benchmarking, 20 Capstone.}
+  16 Compression, 17 Acceleration, 18 Memoisation, 19 Benchmarking, 20 Capstone; 21 AlphaZero and 22 Proof Search, still
+  empty.}
 \fact{Package}{\package{Spinther}{https://github.com/Trumpingtons/Spinther.jl}, MIT; the text of the course CC BY-NC-SA 4.0. A
   Julia port of TinyTorch, the companion of \emph{Introduction to Machine Learning Systems}
   (\nmcite{reddi2026}{Reddi, 2026}). Its standard libraries only: LinearAlgebra, Random, Serialization and TOML.}
@@ -260,12 +261,13 @@ contributions, with their sources, and leave the dispute to them.
 \yr{2015} & Adam (\nmcite{kingma2015}{Kingma and Ba, 2015}); batch normalisation (\nmcite{ioffe2015}{Ioffe and Szegedy, 2015}); He's initialisation (\nmcite{he2015}{He et al., 2015}); pruning and retraining (\nmcite{han2015}{Han et al., 2015}); distillation (\nmcite{hinton2015}{Hinton, Vinyals and Dean, 2015}) & \md{07} Optimisers, \md{09} Convolutions, \md{03} Layers, \md{16} Compression \\
 \yr{2016} & Residual networks (\nmcite{he2016}{He et al., 2016}); layer normalisation (\nmcite{ba2016}{Ba, Kiros and Hinton, 2016}); GELU (\nmcite{hendrycks2016}{Hendrycks and Gimpel, 2016}); subword units by byte-pair encoding (\nmcite{sennrich2016}{Sennrich, Haddow and Birch, 2016}); benchmarking in noisy environments, in Julia (\nmcite{chen2016}{Chen and Revels, 2016}) & \md{13} Transformers, \md{02} Activations, \md{10} Tokenisation, \md{19} Benchmarking \\
 \yr{2017} & The transformer: scaled dot-product attention, multiple heads, sinusoidal positions (\nmcite{vaswani2017}{Vaswani et al., 2017}); a cosine schedule with restarts (\nmcite{loshchilov2017}{Loshchilov and Hutter, 2017}) & \md{12} Attention, \md{13} Transformers, \md{11} Embeddings, \md{08} Training \\
-\yr{2018} & Generative pre-training, GPT (\nmcite{radford2018}{Radford et al., 2018}); quantisation for integer-only inference (\nmcite{jacob2018}{Jacob et al., 2018}) & \md{13} Transformers, \md{15} Quantisation \\
+\yr{2018} & Generative pre-training, GPT (\nmcite{radford2018}{Radford et al., 2018}); quantisation for integer-only inference (\nmcite{jacob2018}{Jacob et al., 2018}); AlphaZero, which learnt chess, shogi and Go from games against itself (\nmcite{silver2018}{Silver et al., 2018}) & \md{13} Transformers, \md{15} Quantisation, \md{21} AlphaZero \\
 \yr{2019} & GPT-2 and its byte-level BPE (\nmcite{radford2019}{Radford et al., 2019}); AdamW (\nmcite{loshchilov2019}{Loshchilov and Hutter, 2019}); multi-query attention for faster decoding (\nmcite{shazeer2019}{Shazeer, 2019}) & \md{13} Transformers, \md{10} Tokenisation, \md{07} Optimisers, \md{18} Memoisation \\
 \yr{2020} & Pre-norm transformers (\nmcite{xiong2020}{Xiong et al., 2020}); GPT-3 (\nmcite{brown2020}{Brown et al., 2020}); MLPerf (\nmcite{mattson2020}{Mattson et al., 2020}; \nmcite{reddi2020}{Reddi et al., 2020}) & \md{13} Transformers, \md{20} Capstone \\
-\yr{2021} & The hardware lottery (\nmcite{hooker2021}{Hooker, 2021}) & \md{17} Acceleration \\
+\yr{2021} & The hardware lottery (\nmcite{hooker2021}{Hooker, 2021}); the Lean 4 theorem prover (\nmcite{demoura2021}{de Moura and Ullrich, 2021}) & \md{17} Acceleration, \md{22} Proof Search \\
 \yr{2022} & 8-bit products for large transformers (\nmcite{dettmers2022}{Dettmers et al., 2022}); FlashAttention (\nmcite{dao2022}{Dao et al., 2022}) & \md{15} Quantisation, \md{12} Attention \\
 \yr{2023} & Grouped-query attention (\nmcite{ainslie2023}{Ainslie et al., 2023}); the cost of transformer inference (\nmcite{pope2023}{Pope et al., 2023}); paged key-value caches (\nmcite{kwon2023}{Kwon et al., 2023}) & \md{18} Memoisation \\
+\yr{2025} & AlphaProof: proofs in Lean found by reinforcement learning, at the level of the International Mathematical Olympiad (\nmcite{hubert2025}{Hubert et al., 2025}) & \md{22} Proof Search \\
 \end{longtable}}
 
 \section{The first neurons, 1943 to 1969}
@@ -402,8 +404,9 @@ them, each a possible module in which a reader would build the idea at a size a 
 \item \textbf{Recurrent networks and their memory}: the long short-term memory (\nmcite{hochreiter1997}{Hochreiter and
   Schmidhuber, 1997}), the answer to the vanishing gradient in time.
 \item \textbf{Learning from reward}: temporal differences in backgammon (\nmcite{tesauro1995}{Tesauro, 1995}), deep
-  Q-networks on Atari games (\nmcite{mnih2015}{Mnih et al., 2015}) and AlphaGo (\nmcite{silver2016}{Silver et al.,
-  2016}).
+  Q-networks on Atari games (\nmcite{mnih2015}{Mnih et al., 2015}), AlphaGo (\nmcite{silver2016}{Silver et al.,
+  2016}) and AlphaZero, which learnt chess, shogi and Go from games against itself (\nmcite{silver2018}{Silver et al.,
+  2018}). Its notebook, \fn{notebooks/21\_alphazero.ipynb}, is still empty.
 \item \textbf{Scale}: the laws by which a model's loss falls with its parameters, data and computation
   (\nmcite{kaplan2020}{Kaplan et al., 2020}), and the balance of parameters and data for a budget
   (\nmcite{hoffmann2022}{Hoffmann et al., 2022}).
@@ -411,15 +414,17 @@ them, each a possible module in which a reader would build the idea at a size a 
   al., 2017}), used to train language models to follow instructions (\nmcite{ouyang2022}{Ouyang et al., 2022}).
 \item \textbf{Reasoning}: steps of thought written before an answer (\nmcite{wei2022}{Wei et al., 2022}), and models
   trained by reinforcement learning to write them (\nmcite{openai2024}{OpenAI, 2024};
-  \nmcite{guo2025}{Guo et al., 2025}).
+  \nmcite{guo2025}{Guo et al., 2025}); and proofs searched for by a model and checked by a proof assistant, as
+  AlphaProof's in Lean (\nmcite{hubert2025}{Hubert et al., 2025}; \nmcite{demoura2021}{de Moura and Ullrich, 2021}).
+  Its notebook, \fn{notebooks/22\_proof\_search.ipynb}, is still empty.
 \end{itemize}
 
 \appendix
 
-\section{The twenty notebooks}\label{sec:notebooks}
+\section{The notebooks}\label{sec:notebooks}
 Each module of the course is a notebook, \fn{notebooks/01\_tensor.ipynb} to \fn{notebooks/20\_capstone.ipynb}, in which
 the learner writes part of the framework, one function at a time, each followed by its test, then measures what was
-built. The figures below are those of Section~4, measured on an Apple M4 with Julia 1.13.4.
+built. Notebooks 21 and 22 are still empty. The figures below are those of Section~4, measured on an Apple M4 with Julia 1.13.4.
 
 Each notebook ends with the size of its code in both versions: Spinther's, in Julia, from its source in
 \fn{course/}, and TinyTorch's, in Python, from its source \fn{tinytorch/src/NN\_name/NN\_name.py} in the repository
@@ -630,6 +635,18 @@ difference McNemar's test leaves unresolved, and the first call, compiled, 24,84
 
 \emph{Code}: in Julia, 14 cells and 441 lines; in Python, TinyTorch's, 20 cells and 877 lines.
 
+\subsection{Notebook 21: AlphaZero}
+Still empty. Its module is AlphaZero's method at the size of a laptop (\nmcite{silver2018}{Silver et al., 2018}): a
+search of the tree of moves by Monte Carlo, guided by a small network that gives the value of a position and the
+probability of each move, and the network trained on the games the search plays against itself, first on a small game
+and then on chess, whose board, legal moves and records of games come from Chess.jl.
+
+\subsection{Notebook 22: Proof Search}
+Still empty. Its module is a search for proofs in propositional logic, guided by a small network trained on the proofs
+the search has found, each proof checked by a small checker written in the notebook, as Lean checks AlphaProof's
+(\nmcite{hubert2025}{Hubert et al., 2025}; \nmcite{demoura2021}{de Moura and Ullrich, 2021}); a formula that is not
+valid is answered by a counter-example, an assignment of its variables that makes it false.
+
 \section{Topics and Notebooks}\label{sec:topics}
 The pages of this vignette, the sections on each, and the notebooks each section covers, by number.
 
@@ -640,11 +657,11 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \endhead
 \bottomrule
 \endfoot
-1--2 & Title, factsheet and contents & 01--20 \\
+1--2 & Title, factsheet and contents & 01--22 \\
 3--4 & 1 What the package is; 2 How a module is made; 3 Julia's style & 06, 10, 13, 18 \\
 4--5 & 4 The twenty modules & 01--20 \\
 5 & 5 How it was checked; 6 Read in the Textbook & 01, 06, 09, 10, 11, 12, 13, 18, 20 \\
-6--7 & 7 The order of building and the order of history & 01--20 \\
+6--7 & 7 The order of building and the order of history & 01--22 \\
 7 & 8 The first neurons, 1943 to 1969 & 02, 03, 04 \\
 7--8 & 9 Learning by gradients, 1847 to 1986 & 05, 06, 07 \\
 8 & 10 The slow periods & 03, 13 \\
@@ -652,9 +669,9 @@ The pages of this vignette, the sections on each, and the notebooks each section
 8 & 12 Words, 1948 to 2016 & 10, 11 \\
 8 & 13 Attention, 2014 to 2020 & 12, 13 \\
 9 & 14 Making models run & 14--20 \\
-9 & 15 Beyond the course & --- \\
-10--13 & A The twenty notebooks & 01--20 \\
-13 & B Topics and Notebooks & 01--20 \\
+9 & 15 Beyond the course & 21, 22 \\
+10--13 & A The notebooks & 01--22 \\
+13 & B Topics and Notebooks & 01--22 \\
 14--16 & References & --- \\
 \end{longtable}}
 
@@ -677,6 +694,7 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \nmref{cox1958}{Cox, D. R. (1958). The regression analysis of binary sequences. \emph{Journal of the Royal Statistical Society, Series B}, 20(2), 215--232. \nmdoi{10.1111/j.2517-6161.1958.tb00292.x}}
 \nmref{crevier1993}{Crevier, D. (1993). \emph{AI: The Tumultuous History of the Search for Artificial Intelligence}. Basic Books.}
 \nmref{dao2022}{Dao, T., Fu, D. Y., Ermon, S., Rudra, A. and Ré, C. (2022). FlashAttention: fast and memory-efficient exact attention with IO-awareness. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2205.14135. \nmdoi{10.48550/arXiv.2205.14135}}
+\nmref{demoura2021}{de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, 625--635. Springer. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{\color{pblue}doi:10.1007/978-3-030-79876-5\_37}}
 \nmref{deng2009}{Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K. and Fei-Fei, L. (2009). ImageNet: a large-scale hierarchical image database. \emph{2009 IEEE Conference on Computer Vision and Pattern Recognition}, 248--255. \nmdoi{10.1109/CVPR.2009.5206848}}
 \nmref{dettmers2022}{Dettmers, T., Lewis, M., Belkada, Y. and Zettlemoyer, L. (2022). LLM.int8(): 8-bit matrix multiplication for transformers at scale. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2208.07339. \nmdoi{10.48550/arXiv.2208.07339}}
 \nmref{dietterich1998}{Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. \emph{Neural Computation}, 10(7), 1895--1923. \nmdoi{10.1162/089976698300017197}}
@@ -699,6 +717,7 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \nmref{hoffmann2022}{Hoffmann, J., Borgeaud, S., Mensch, A. et al. (2022). Training compute-optimal large language models. \emph{Advances in Neural Information Processing Systems 35 (NeurIPS 2022)}. arXiv:2203.15556. \nmdoi{10.48550/arXiv.2203.15556}}
 \nmref{hooker2021}{Hooker, S. (2021). The hardware lottery. \emph{Communications of the ACM}, 64(12), 58--65. \nmdoi{10.1145/3467017}}
 \nmref{hubel1962}{Hubel, D. H. and Wiesel, T. N. (1962). Receptive fields, binocular interaction and functional architecture in the cat's visual cortex. \emph{The Journal of Physiology}, 160(1), 106--154. \nmdoi{10.1113/jphysiol.1962.sp006837}}
+\nmref{hubert2025}{Hubert, T., Mehta, R., Sartran, L. et al. (2025). Olympiad-level formal mathematical reasoning with reinforcement learning. \emph{Nature}. \nmdoi{10.1038/s41586-025-09833-y}}
 \nmref{ioffe2015}{Ioffe, S. and Szegedy, C. (2015). Batch normalization: accelerating deep network training by reducing internal covariate shift. \emph{Proceedings of the 32nd International Conference on Machine Learning (ICML 2015)}, PMLR 37, 448--456. arXiv:1502.03167. \nmdoi{10.48550/arXiv.1502.03167}}
 \nmref{iverson1962}{Iverson, K. E. (1962). \emph{A Programming Language}. Wiley.}
 \nmref{jacob2018}{Jacob, B., Kligys, S., Chen, B. et al. (2018). Quantization and training of neural networks for efficient integer-arithmetic-only inference. \emph{2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition}, 2704--2713. \nmdoi{10.1109/CVPR.2018.00286}}
@@ -750,6 +769,7 @@ The pages of this vignette, the sections on each, and the notebooks each section
 \nmref{shannon1948}{Shannon, C. E. (1948). A mathematical theory of communication. \emph{The Bell System Technical Journal}, 27(3), 379--423. \nmdoi{10.1002/j.1538-7305.1948.tb01338.x}}
 \nmref{shazeer2019}{Shazeer, N. (2019). Fast transformer decoding: one write-head is all you need. arXiv:1911.02150. \nmdoi{10.48550/arXiv.1911.02150}}
 \nmref{silver2016}{Silver, D., Huang, A., Maddison, C. J. et al. (2016). Mastering the game of Go with deep neural networks and tree search. \emph{Nature}, 529, 484--489. \nmdoi{10.1038/nature16961}}
+\nmref{silver2018}{Silver, D., Hubert, T., Schrittwieser, J. et al. (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. \emph{Science}, 362(6419), 1140--1144. \nmdoi{10.1126/science.aar6404}}
 \nmref{srivastava2014}{Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I. and Salakhutdinov, R. (2014). Dropout: a simple way to prevent neural networks from overfitting. \emph{Journal of Machine Learning Research}, 15(56), 1929--1958. \url{https://jmlr.org/papers/v15/srivastava14a.html}}
 \nmref{student1908}{Student (1908). The probable error of a mean. \emph{Biometrika}, 6(1), 1--25. \nmdoi{10.1093/biomet/6.1.1}}
 \nmref{tesauro1995}{Tesauro, G. (1995). Temporal difference learning and TD-Gammon. \emph{Communications of the ACM}, 38(3), 58--68. \nmdoi{10.1145/203330.203343}}
